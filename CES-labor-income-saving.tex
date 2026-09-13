@@ -73,7 +73,16 @@ Write $A=\alpha_1 x^{1-\rho}+\alpha_2 z^{1-\rho}$, so $f=A^{1/(1-\rho)}$. Then
     \qquad
     f_x=\alpha_1\Bigl(\frac{f}{x}\Bigr)^{\rho},
 \end{equation}
-and therefore
+and
+\begin{equation}
+    f_{zz}
+    =
+    -\alpha_1\alpha_2\rho\,\frac{f^{\rho}x^{1-\rho}z^{-\rho-1}}{A},
+    \qquad
+    \operatorname{sign}(f_{zz})=-\operatorname{sign}(\rho).
+    \label{eq:fzz}
+\end{equation}
+Therefore
 \begin{equation}
     \frac{\partial f_z}{\partial x}
     =
@@ -90,61 +99,152 @@ Part-time training raises the sensitivity of labor income to $z'$ if and only if
 
 \section{Second-order approximate saving}
 
-Match the multiplicative derivation: evaluate expected period-2 labor income at $z'=\mu$ and its variance by the delta method.\footnote{\label{fn:approx}This treats $\mathbb{E}[f(tx,z')]\approx f(tx,\mu)$, which is exact when $f$ is linear in $z'$ (the multiplicative case) but under CES drops the mean correction $\tfrac12 f_{zz}(tx,\mu)\Sigma$, which is of the same order in $\Sigma$ as the retained precautionary term. A consistent second-order expansion of the Euler equation adds
-$\Gamma(t,x)\equiv -f_{zz}(tx,\mu)\Sigma/[2(1+\beta)]$ to~\eqref{eq:astar-ces}, where $f_{zz}=-\alpha_1\alpha_2\rho\,f^{\rho}x^{1-\rho}z^{-\rho-1}/A$, so $\operatorname{sign}(f_{zz})=-\operatorname{sign}(\rho)$. The term vanishes for $\rho=0$. For $\rho>1$ its $t$-derivative is $O(x^{\rho})=o(\varphi_t)$ as $x\to0$, leaving low-income crowd-out unchanged, but as $x\to\infty$ it is of the same order as $\varphi_t$, with $\partial_t f_{zz}/\varphi_t\to\rho(\rho-1)/\mu^{2}$; Part~3 of Proposition~\ref{prop:dadt-ces} accounts for this. For $\rho<0$ the sign of $\partial_t f_{zz}$ is ambiguous at intermediate $x$ but the term is $O(x^{\rho})=o(1)$ as $x\to\infty$, so Part~1 holds asymptotically. Parts~1 and~2 below use the simpler form~\eqref{eq:astar-ces} to parallel the multiplicative analysis.} Define
+Let $F\equiv f(tx,z')$ denote period-2 labor income and write $m\equiv\mathbb{E}[F]$, $V\equiv\operatorname{Var}(F)$. Expanding $1/(a'+F)$ to second order around $F=m$ and taking expectations,
+\begin{equation}
+    \mathbb{E}\!\left[\frac{1}{a'+F}\right]
+    \approx
+    \frac{1}{a'+m}+\frac{V}{(a'+m)^{3}},
+\end{equation}
+so the Euler equation becomes
+\begin{equation}
+    \frac{1}{y_1-a'}
+    =
+    \beta\left[\frac{1}{a'+m}+\frac{V}{(a'+m)^{3}}\right].
+    \label{eq:euler-approx}
+\end{equation}
+Setting $V=0$ gives the certainty-equivalent solution $a'_{\mathrm{CE}}=(\beta y_1-m)/(1+\beta)$. One Newton step in $V$ around $a'_{\mathrm{CE}}$ yields
+\begin{equation}
+    a'^{\star}
+    =
+    \underbrace{\frac{\beta y_1-m}{1+\beta}}_{\text{CE}}
+    +
+    \underbrace{\frac{V}{\beta\,(y_1+m)}}_{\text{Precautionary}}.
+    \label{eq:astar-general}
+\end{equation}
+Equation~\eqref{eq:astar-general} holds for any income technology; the technology enters only through $m$ and $V$.
+
+\paragraph{Multiplicative case.}
+If $F=tx\,z'$, then $F$ is linear in $z'$, so
+\begin{equation}
+    m=tx\,\mu,
+    \qquad
+    V=t^{2}x^{2}\,\Sigma
+\end{equation}
+hold exactly, and~\eqref{eq:astar-general} is the saving rule of the multiplicative analysis.
+
+\paragraph{CES case.}
+Define
 \begin{equation}
     \varphi(t,x)\equiv f(tx,\mu),
     \qquad
     \psi(t,x)\equiv f_z(tx,\mu)=\alpha_2\bigl(\varphi/\mu\bigr)^{\rho}.
 \end{equation}
-Then $\mathbb{E}[f(tx,z')]\approx\varphi$ and $\operatorname{Var}(f(tx,z'))\approx\psi^2\Sigma$. Linearizing the Euler equation around the certainty-equivalent point gives
+Expanding $F=f(tx,z')$ to second order in $z'$ around $\mu$,
+\begin{equation}
+    m\approx\varphi+\tfrac12 f_{zz}(tx,\mu)\,\Sigma,
+    \qquad
+    V\approx\psi^{2}\Sigma,
+    \label{eq:mV-ces}
+\end{equation}
+with $f_{zz}$ as in~\eqref{eq:fzz}. Because $f$ is nonlinear in $z'$, expected income differs from $\varphi$ by the Jensen term $\tfrac12 f_{zz}\Sigma$, which is of the same order in $\Sigma$ as $V$. Substituting~\eqref{eq:mV-ces} into~\eqref{eq:astar-general} and keeping terms up to order $\Sigma$ (so that $y_1+m$ in the precautionary denominator is replaced by $y_1+\varphi$) gives
 \begin{equation}
     a'^{\star}(x,a;t)
     =
     \underbrace{\frac{\beta y_1-\varphi}{1+\beta}}_{\text{CE}}
     +
+    \underbrace{\Gamma(t,x)}_{\text{Mean}}
+    +
     \underbrace{\frac{\kappa\,\varphi^{2\rho}}{\beta(y_1+\varphi)}}_{\text{Precautionary}},
-    \qquad
-    \kappa\equiv \alpha_2^2\Sigma\,\mu^{-2\rho}.
     \label{eq:astar-ces}
 \end{equation}
-The multiplicative formulas are the special case $\varphi=tx\mu$ and $\kappa\varphi^{2\rho}=t^2x^2\Sigma$.
-
-Differentiate~\eqref{eq:astar-ces} with respect to $t$. Since $\varphi_t=\alpha_1(\varphi/(tx))^{\rho}\,x>0$,
+where
 \begin{equation}
-    \frac{\partial a'^{\star}}{\partial t}
-    =
-    \varphi_t
-    \left[
-        -\frac{1}{1+\beta}
-        +\frac{\kappa}{\beta}H'(\varphi)
-    \right],
+    \Gamma(t,x)
+    \equiv
+    -\frac{f_{zz}(tx,\mu)\,\Sigma}{2(1+\beta)},
     \qquad
-    H(\varphi;y_1)\equiv\frac{\varphi^{2\rho}}{y_1+\varphi},
-    \label{eq:dadt-ces}
+    \kappa\equiv \alpha_2^2\Sigma\,\mu^{-2\rho}.
+    \label{eq:Gamma}
 \end{equation}
-where $H'\equiv\partial H/\partial\varphi$ and
-\begin{equation}
-    H'(\varphi;y_1)
-    =
-    \frac{\varphi^{2\rho-1}\bigl[2\rho y_1+(2\rho-1)\varphi\bigr]}{(y_1+\varphi)^2}.
-    \label{eq:Hprime}
-\end{equation}
-The first term in the bracket of~\eqref{eq:dadt-ces} is the certainty-equivalent crowd-out: training raises expected period-2 income. The second term is the precautionary response. Its sign is $\operatorname{sign}(H')$ and is therefore governed by $\rho$. Define, as in the multiplicative analysis,
+Thus $\operatorname{sign}(\Gamma)=\operatorname{sign}(\rho)$: concavity of $f$ in $z'$ ($\rho>0$) lowers expected period-2 income relative to $\varphi$ and raises CE saving; convexity ($\rho<0$) does the reverse. In the multiplicative case $f_{zz}=0$, so $\Gamma=0$ and~\eqref{eq:astar-ces} collapses to~\eqref{eq:astar-general} with $m=tx\mu$, $V=t^2x^2\Sigma$.
+
+\section{Effect of part-time training on saving}\label{sec:effect}
+
+As in the multiplicative analysis, the effect of part-time training on saving is
 \begin{equation}
     \Delta(x,a;t)
     \equiv
     a'^{\star}(x,a;t)-a'^{\star}(x,a;1)
     =
-    \int_1^t \frac{\partial a'^{\star}}{\partial u}(x,a;u)\,du.
+    \int_1^t \frac{\partial a'^{\star}}{\partial u}(x,a;u)\,du,
+    \label{eq:Delta}
 \end{equation}
+so the sign of $\Delta$ follows from the sign of $\partial a'^{\star}/\partial t$ along $u\in[1,t]$.
+
+Differentiating~\eqref{eq:astar-ces} with respect to $t$ therefore yields
+\begin{equation}
+    \frac{\partial a'^{\star}}{\partial t}
+    =
+    \frac{\partial\varphi}{\partial t}
+    \left[
+        -\frac{1}{1+\beta}
+        +\frac{\kappa}{\beta}H'(\varphi;y_1)
+    \right]
+    -\frac{\Sigma}{2(1+\beta)}\,\frac{\partial f_{zz}}{\partial t}(tx,\mu),
+    \qquad
+    H(\varphi;y_1)\equiv\frac{\varphi^{2\rho}}{y_1+\varphi},
+    \label{eq:dadt-ces}
+\end{equation}
+where $\partial\varphi/\partial t=\alpha_1(\varphi/(tx))^{\rho}\,x>0$, and 
+\begin{equation}
+    H'(\varphi;y_1)\equiv\partial H/\partial\varphi
+    =
+    \frac{\varphi^{2\rho-1}\bigl[2\rho y_1+(2\rho-1)\varphi\bigr]}{(y_1+\varphi)^2}.
+    \label{eq:Hprime}
+\end{equation}
+
+Equation~\eqref{eq:dadt-ces} has three channels.
+\begin{itemize}
+    \item \emph{Certainty-equivalent crowd-out.} The first term in the bracket is negative: training raises $\varphi$, and higher expected period-2 income lowers saving.
+    \item \emph{Precautionary response.} The second term in the bracket has sign $\operatorname{sign}(H')$. By~\eqref{eq:Hprime}, $H'>0$ whenever $\rho\ge 1/2$, $H'<0$ whenever $\rho\le 0$, and for $0<\rho<1/2$ the sign depends on $\varphi \equiv f(tx,\mu)$ relative to $y_1 \equiv a+f(x,1)$.
+    \item \emph{Mean correction.} The last term is the change in the Jensen gap $\tfrac12 f_{zz}\Sigma$ in expected period-2 income. Writing $A=\alpha_1(tx)^{1-\rho}+\alpha_2\mu^{1-\rho}$ and differentiating~\eqref{eq:fzz},
+    \begin{equation}
+        \frac{\partial f_{zz}}{\partial t}(tx,\mu)
+        =
+        -\alpha_1\alpha_2\rho\,x\,\mu^{-\rho-1}(tx)^{-\rho}A^{\frac{3\rho-2}{1-\rho}}
+        \Big[\rho\,\alpha_1(tx)^{1-\rho}+(1-\rho)\alpha_2\mu^{1-\rho}\Big],
+        \label{eq:dfzz-dt}
+    \end{equation}
+    so
+    \begin{equation}
+        \operatorname{sign}\!\left(-\frac{\Sigma}{2(1+\beta)}\frac{\partial f_{zz}}{\partial t}\right)
+        =
+        \operatorname{sign}(\rho)\cdot\operatorname{sign}\Big[\rho\,\alpha_1(tx)^{1-\rho}+(1-\rho)\alpha_2\mu^{1-\rho}\Big].
+        \label{eq:sign-mean}
+    \end{equation}
+    For $\rho=0$ the term is zero. For $0<\rho\le 1$ both terms in the bracket of~\eqref{eq:sign-mean} are nonnegative, so the mean correction raises saving at every $x$: training makes $f$ more concave in $z'$, widening the Jensen gap. For $\rho>1$ the term is positive for $tx<\bar u$ and negative for $tx>\bar u$, where
+    \begin{equation}
+        \bar u\equiv\mu\left[\frac{\rho\,\alpha_1}{(\rho-1)\alpha_2}\right]^{1/(\rho-1)}.
+    \end{equation}
+    For $\rho<0$ the term is negative for $tx<\underline u$ and positive for $tx>\underline u$, where
+    \begin{equation}
+        \underline u\equiv\mu\left[\frac{(1-\rho)\alpha_2}{|\rho|\,\alpha_1}\right]^{1/(1-\rho)}.
+    \end{equation}
+\end{itemize}
 
 \section{How the sign of $\rho$ changes the result}
 
 \begin{proposition}\label{prop:dadt-ces}
     Under the approximation~\eqref{eq:astar-ces}, the effect of part-time training on saving is governed by $\rho$ as follows.
     \begin{enumerate}
-        \item If $\rho\le 0$, then $\partial a'^{\star}/\partial t<0$ and $\Delta(x,a;t)<0$ for all $x>0$, $a\ge 0$, and $t>1$. Training crowds out saving at every income level. The high-income crowd-in disappears.
+        \item If $\rho\le 0$, high-income crowd-in disappears:
+        \begin{equation}
+            \frac{\Delta(x,a;t)}{x}
+            \;\xrightarrow{x\to\infty}\;
+            -\frac{\alpha_1^{1/(1-\rho)}(t-1)}{1+\beta}<0.
+            \label{eq:rho-le-0-limit}
+        \end{equation}
+        If $\rho=0$, then $\Gamma\equiv 0$, $\partial a'^{\star}/\partial t<0$, and $\Delta(x,a;t)<0$ for all $x>0$, $a\ge 0$, and $t>1$. If $\rho<0$, all three channels in~\eqref{eq:dadt-ces} reduce saving whenever $tx\le\underline u$, so $\Delta(x,a;t)<0$ for all $x\le\underline u/t$; for larger $x$ the mean-correction channel is positive but of order $x^{\rho}\to 0$.
         \item If $0<\rho<1$, then
         \begin{equation}
             \frac{\Delta(x,a;t)}{x}
@@ -153,7 +253,7 @@ The first term in the bracket of~\eqref{eq:dadt-ces} is the certainty-equivalent
             \label{eq:rho-lt-1-limit}
         \end{equation}
         Consumption smoothing dominates for sufficiently large $x$, so high-income crowd-in does not survive.
-        \item Let $\rho>1$, $a>0$, and use the consistent second-order expansion of footnote~\ref{fn:approx}. Write
+        \item Let $\rho>1$ and $a>0$. Write
         \begin{equation}
             \varphi_{\infty}=\alpha_2^{1/(1-\rho)}\mu,
             \qquad
@@ -172,37 +272,40 @@ The first term in the bracket of~\eqref{eq:dadt-ces} is the certainty-equivalent
 \end{proposition}
 
 \begin{proof}
-    \emph{Part 1.} If $\rho<0$, then $2\rho y_1+(2\rho-1)\varphi<0$, so $H'<0$ by~\eqref{eq:Hprime}. Both terms in the bracket of~\eqref{eq:dadt-ces} are negative. Hence $\partial a'^{\star}/\partial t<0$ and $\Delta<0$. Skill substitutes for luck: training raises expected period-2 income and reduces exposure to $z'$.
-
-    If $\rho=0$, then $f=\alpha_1 x+\alpha_2 z$, $\varphi=\alpha_1 tx+\alpha_2\mu$, and $\psi=\alpha_2$ (variance independent of $t$). Differentiating~\eqref{eq:astar-ces} gives
+    \emph{Part 1.} If $\rho=0$, then $f_{zz}=0$ so $\Gamma\equiv 0$, $f=\alpha_1 x+\alpha_2 z$, $\varphi=\alpha_1 tx+\alpha_2\mu$, and $\psi=\alpha_2$ (variance independent of $t$). Differentiating~\eqref{eq:astar-ces} gives
     \[
         \frac{\partial a'^{\star}}{\partial t}
         =
         -\frac{\alpha_1 x}{1+\beta}
         -\frac{\alpha_2^2\Sigma\,\alpha_1 x}{\beta(y_1+\varphi)^2}<0.
     \]
-    Again $\Delta<0$ for all $x$.
+    Hence $\Delta<0$ for all $x$.
+
+    If $\rho<0$, then $H'<0$ by~\eqref{eq:Hprime}, so both terms in the bracket of~\eqref{eq:dadt-ces} are negative: training raises $\varphi$ and reduces exposure to $z'$. By~\eqref{eq:sign-mean}, the mean-correction term is also negative for $tx\le\underline u$. Hence $\partial a'^{\star}/\partial u<0$ for every $u\in[1,t]$ whenever $tx\le\underline u$, and~\eqref{eq:Delta} gives $\Delta<0$ for $x\le\underline u/t$. For $tx>\underline u$ the mean-correction term is positive. As $x\to\infty$, skill dominates,
+    \[
+        \varphi(t,x)\sim\alpha_1^{1/(1-\rho)}\,tx,
+        \qquad
+        y_1\sim\alpha_1^{1/(1-\rho)}\,x,
+        \qquad
+        f_{zz}=O(x^{\rho}),
+    \]
+    so the CE gap is of order $x$ while $\Gamma=O(x^{\rho})=o(x)$ and the precautionary gap is of order $x^{2\rho-1}=o(x)$. Thus $\Delta/x$ converges to~\eqref{eq:rho-le-0-limit}.
 
     \emph{Part 2.} If $0<\rho<1$, skill dominates as $x\to\infty$:
     \[
         \varphi(t,x)\sim\alpha_1^{1/(1-\rho)}\,tx,
         \qquad
-        y_1\sim\alpha_1^{1/(1-\rho)}\,x.
+        y_1\sim\alpha_1^{1/(1-\rho)}\,x,
+        \qquad
+        \Gamma=O(x^{\rho}).
     \]
-    The certainty-equivalent gap is of order $x$. The precautionary gap is of order $x^{2\rho-1}$. Because $2\rho-1<1$, the ratio $\Delta/x$ converges to the certainty-equivalent limit~\eqref{eq:rho-lt-1-limit}. If $\Sigma$ is very large, $\Delta$ can be positive at intermediate $x$, but it turns negative again as $x\to\infty$.
+    The certainty-equivalent gap is of order $x$. By~\eqref{eq:sign-mean} the mean-correction channel raises saving at every $x$ when $0<\rho<1$, but its gap is of order $x^{\rho}$; the precautionary gap is of order $x^{2\rho-1}$. Because $\rho<1$ and $2\rho-1<1$, the ratio $\Delta/x$ converges to the certainty-equivalent limit~\eqref{eq:rho-lt-1-limit}. If $\Sigma$ is very large, $\Delta$ can be positive at intermediate $x$, but it turns negative again as $x\to\infty$.
 
-    \emph{Part 3.} If $\rho>0$, then $f_z$ increases in skill, so training raises period-2 income risk. For $\rho\ge 1/2$, $H'>0$ always and the two channels oppose each other.
+    \emph{Part 3.} Take $\rho>1$ and $a>0$. By Section~\ref{sec:effect}, $H'>0$, so the CE and precautionary channels oppose each other, and by~\eqref{eq:sign-mean} the mean-correction channel is positive for $tx<\bar u$ and negative for $tx>\bar u$.
 
-    Now take $\rho>1$ and $a>0$, and add the mean correction $\Gamma(t,x)=-f_{zz}(tx,\mu)\Sigma/[2(1+\beta)]$ of footnote~\ref{fn:approx} to~\eqref{eq:astar-ces}, so that
+    As $x\to 0$, $\varphi\sim\alpha_1^{1/(1-\rho)}\,tx\to 0$, $y_1\to a>0$, and $H'(\varphi;y_1)\to 0$ because $2\rho-1>0$. In~\eqref{eq:dfzz-dt}, $A\sim\alpha_1(tx)^{1-\rho}$ and the bracket is $\sim\rho\,\alpha_1(tx)^{1-\rho}$, so $\partial f_{zz}/\partial t=O(x^{\rho})=o(\partial\varphi/\partial t)$ since $\partial\varphi/\partial t=O(x)$ and $\rho>1$. Thus
     \[
-        \frac{\partial a'^{\star}}{\partial t}
-        =
-        \varphi_t\left[-\frac{1}{1+\beta}+\frac{\kappa}{\beta}H'(\varphi;y_1)\right]
-        -\frac{\Sigma}{2(1+\beta)}\,\partial_t f_{zz}(tx,\mu).
-    \]
-    As $x\to 0$, $\varphi\sim\alpha_1^{1/(1-\rho)}\,tx\to 0$, $y_1\to a>0$, and $H'(\varphi;y_1)\to 0$ because $2\rho-1>0$. Moreover $\alpha_1(tx)^{1-\rho}/A\to 1$, so $f_{zz}(tx,\mu)\sim-\alpha_2\rho\,\varphi^{\rho}\mu^{-\rho-1}$ and $\partial_t f_{zz}=O(x^{\rho})=o(\varphi_t)$ since $\varphi_t=O(x)$ and $\rho>1$. Thus
-    \[
-        \frac{\partial a'^{\star}}{\partial t}\approx -\frac{\varphi_t}{1+\beta}<0,
+        \frac{\partial a'^{\star}}{\partial t}\approx -\frac{1}{1+\beta}\frac{\partial\varphi}{\partial t}<0,
     \]
     so $\Delta<0$ at low $x$. As $x\to\infty$, the shock is the bottleneck:
     \[
@@ -210,43 +313,83 @@ The first term in the bracket of~\eqref{eq:dadt-ces} is the certainty-equivalent
         \qquad
         y_1\to y_{1\infty}=a+\alpha_2^{1/(1-\rho)},
         \qquad
-        \varphi_t\sim\alpha_1\varphi_{\infty}^{\rho}\,t^{-\rho}x^{1-\rho}\to 0.
+        \frac{\partial\varphi}{\partial t}\sim\alpha_1\varphi_{\infty}^{\rho}\,t^{-\rho}x^{1-\rho}\to 0.
     \]
-    Then $H'(\varphi_{\infty};y_{1\infty})>0$ because $\rho>1/2$. For the mean correction, $A\to\alpha_2\mu^{1-\rho}$ gives $f_{zz}(tx,\mu)\sim-\alpha_1\rho\,\mu^{-2}\varphi_{\infty}^{\rho}(tx)^{1-\rho}$, hence
+    Then $H'(\varphi_{\infty};y_{1\infty})>0$ because $\rho>1/2$. In~\eqref{eq:dfzz-dt}, $A\to\alpha_2\mu^{1-\rho}$ and the bracket tends to $(1-\rho)\alpha_2\mu^{1-\rho}<0$, so
     \[
-        \partial_t f_{zz}(tx,\mu)\sim\alpha_1\rho(\rho-1)\,\mu^{-2}\varphi_{\infty}^{\rho}\,t^{-\rho}x^{1-\rho}
-        =\frac{\rho(\rho-1)}{\mu^{2}}\,\varphi_t .
+        \frac{\partial f_{zz}}{\partial t}(tx,\mu)\sim\alpha_1\rho(\rho-1)\,\mu^{-2}\varphi_{\infty}^{\rho}\,t^{-\rho}x^{1-\rho}
+        =\frac{\rho(\rho-1)}{\mu^{2}}\,\frac{\partial\varphi}{\partial t}>0,
     \]
-    Substituting,
+    and the mean-correction term in~\eqref{eq:dadt-ces} is negative, as~\eqref{eq:sign-mean} requires for $tx>\bar u$. Substituting into~\eqref{eq:dadt-ces},
     \[
         \frac{\partial a'^{\star}}{\partial t}
         \sim
-        \varphi_t\left[-\frac{1}{1+\beta}\Bigl(1+\frac{\rho(\rho-1)\Sigma}{2\mu^{2}}\Bigr)+\frac{\kappa}{\beta}H'(\varphi_{\infty};y_{1\infty})\right].
+        \frac{\partial\varphi}{\partial t}\left[-\frac{1}{1+\beta}\Bigl(1+\frac{\rho(\rho-1)\Sigma}{2\mu^{2}}\Bigr)+\frac{\kappa}{\beta}H'(\varphi_{\infty};y_{1\infty})\right].
     \]
-    With $\kappa=\alpha_2^2\Sigma\mu^{-2\rho}$, the bracket is positive if and only if~\eqref{eq:ces-sigma-star} holds. Because $\varphi(u,x)\to\varphi_{\infty}$ for every $u\in[1,t]$, the bracket has the same sign along the whole path of integration in $\Delta$, so $\Delta>0$ for large $x$. Since $\varphi_t\to 0$, $\Delta\to 0$ from above.
+    With $\kappa=\alpha_2^2\Sigma\mu^{-2\rho}$, the bracket is positive if and only if~\eqref{eq:ces-sigma-star} holds. Because $\varphi(u,x)\to\varphi_{\infty}$ for every $u\in[1,t]$, the bracket has the same sign along the whole path of integration in~\eqref{eq:Delta}, so $\Delta>0$ for large $x$. Since $\partial\varphi/\partial t\to 0$, $\Delta\to 0$ from above.
 \end{proof}
 
 \paragraph{Interpretation of condition~\eqref{eq:ces-sigma-star}.}
-Unlike the multiplicative case, a large $\Sigma$ alone does not deliver high-income crowd-in. The left-hand side of~\eqref{eq:ces-sigma-star} must be positive: the precautionary gain from higher exposure to $z'$, $\alpha_2^2 H'(\varphi_\infty;y_{1\infty})/(\beta\mu^{2\rho})$, must exceed $\rho(\rho-1)/[2(1+\beta)\mu^{2}]$. The second term arises because $f$ is concave in $z'$ when $\rho>0$, so expected period-2 income lies $\tfrac12 f_{zz}\Sigma$ below $\varphi$. Training shrinks this concavity penalty, raising expected income and adding a crowd-out channel that also scales with $\Sigma$; the two $\Sigma$-terms therefore compete regardless of how large $\Sigma$ is.
+Unlike the multiplicative case, a large $\Sigma$ alone does not deliver high-income crowd-in. The left-hand side of~\eqref{eq:ces-sigma-star} must be positive: the precautionary gain from higher exposure to $z'$, $\alpha_2^2 H'(\varphi_\infty;y_{1\infty})/(\beta\mu^{2\rho})$, must exceed $\rho(\rho-1)/[2(1+\beta)\mu^{2}]$. The second term arises because $f$ is concave in $z'$ when $\rho>0$, so expected period-2 income lies $\tfrac12 f_{zz}\Sigma$ below $\varphi$. By~\eqref{eq:sign-mean}, for $tx>\bar u$ training shrinks this concavity penalty, raising expected income and adding a crowd-out channel that also scales with $\Sigma$; the two $\Sigma$-terms therefore compete regardless of how large $\Sigma$ is.
+
+The positivity requirement bounds $\rho$ from above. Let $k\equiv\alpha_2^{1/(1-\rho)}$, so $\varphi_\infty=k\mu$, $y_{1\infty}=a+k$, and $\alpha_2=k^{1-\rho}$. Define
+\begin{equation}
+    \theta\equiv\frac{k\mu}{a+k+k\mu}\in(0,1),
+    \label{eq:theta}
+\end{equation}
+the share of expected period-2 labor income in lifetime resources as $x\to\infty$. Then $\alpha_2^2\mu^{-2\rho}\varphi_\infty^{2\rho-1}=k/\mu$ and $2\rho\,y_{1\infty}+(2\rho-1)\varphi_\infty=(a+k+k\mu)(2\rho-\theta)$, so
+\begin{equation}
+    \frac{\alpha_2^2\,H'(\varphi_\infty;y_{1\infty})}{\beta\,\mu^{2\rho}}
+    =
+    \frac{\theta(2\rho-\theta)}{\beta\,\mu^{2}}.
+    \label{eq:Hprime-theta}
+\end{equation}
+The left-hand side of~\eqref{eq:ces-sigma-star} is therefore positive if and only if
+\begin{equation}
+    \underbrace{2(1+\beta)\,\theta\,(2\rho-\theta)}_{\text{precautionary gain}}
+    \;>\;
+    \underbrace{\beta\,\rho(\rho-1)}_{\text{Jensen crowd-out}} .
+    \label{eq:rho-bound}
+\end{equation}
+For fixed $\theta$ and $\beta$, the precautionary gain is affine in $\rho$ while the Jensen crowd-out is quadratic, so~\eqref{eq:rho-bound} fails for large $\rho$. Rearranging, $\beta\rho^2-[\beta+4(1+\beta)\theta]\rho+2(1+\beta)\theta^2<0$. At $\rho=1$ the quadratic equals $2(1+\beta)\theta(\theta-2)<0$, so $\rho=1$ always lies inside the admissible interval and the binding constraint is the upper root:
+\begin{equation}
+    1<\rho<\rho_{\max}(\theta,\beta)
+    \equiv
+    \frac{\beta+4(1+\beta)\theta+\sqrt{[\beta+4(1+\beta)\theta]^2-8\beta(1+\beta)\theta^2}}{2\beta}.
+    \label{eq:rho-max}
+\end{equation}
+
+Two remarks follow.
+
+First, very strong complementarity destroys high-income crowd-in because the Jensen crowd-out $\rho(\rho-1)$ outruns the precautionary gain. The precautionary-gain side of~\eqref{eq:rho-bound} is increasing in $\theta$, and $\theta=\mu/(a/k+1+\mu)$ is decreasing in $a$, so the bound is loosest at $a=0$, where $\theta=\mu/(1+\mu)$. Dividing~\eqref{eq:rho-bound} by $\beta$ shows that it is also loosest for small $\beta$, since $(1+\beta)/\beta$ is decreasing. As a benchmark, $a=0$, $\beta=1$, and $\mu\approx 1$ give $\theta\approx\tfrac12$ and reduce~\eqref{eq:rho-bound} to $\rho^2-5\rho+1<0$, i.e.\ $\rho<(5+\sqrt{21})/2\approx 4.8$; $\beta=0.96$ gives $\rho\lesssim 4.9$, and any $a>0$ tightens the bound. 
+
+Second, as $a/k\to\infty$, $\theta\to 0$ and $\rho_{\max}\to 1$, so the admissible interval closes: high-wealth households never obtain crowd-in for any $\rho>1$. When $a>0$ and $\alpha_2\neq 1$, $\theta$ depends on $\rho$ through $k$, so~\eqref{eq:rho-max} is implicit; the bound nonetheless survives because $\theta\le\mu/(1+\mu)<1$ caps the precautionary gain by $2(1+\beta)(2\rho-1)\mu/(1+\mu)$, which is again affine in $\rho$.
+
+Condition~\eqref{eq:rho-bound} is the $\Sigma\to\infty$ limit of~\eqref{eq:ces-sigma-star}. Substituting~\eqref{eq:Hprime-theta} into~\eqref{eq:ces-sigma-star} and multiplying by $2\beta(1+\beta)\mu^{2}$ gives the full condition
+\begin{equation}
+    2(1+\beta)\,\theta(2\rho-\theta)-\beta\,\rho(\rho-1)\;>\;\frac{2\beta\mu^{2}}{\Sigma},
+    \label{eq:rho-bound-sigma}
+\end{equation}
+so for finite $\Sigma$ the gap between precautionary gain and Jensen crowd-out must exceed a positive threshold, and the admissible $\rho$-interval is strictly inside $(1,\rho_{\max})$.
 
 \paragraph{Cobb--Douglas ($\rho=1$).}
-If $\alpha_1+\alpha_2=1$, then $f=x^{\alpha_1}z^{\alpha_2}$. Increments in the mean and in the variance are both of order $x^{\alpha_1}$. The sign of $\Delta$ is a horse race between $\Sigma$ and $\alpha_1$, as in the multiplicative model (which is closer to $\alpha_1$ near one).
+If $\alpha_1+\alpha_2=1$, then $f=x^{\alpha_1}z^{\alpha_2}$ and $f_{zz}=\alpha_2(\alpha_2-1)x^{\alpha_1}z^{\alpha_2-2}$. Increments in $\varphi$, in $\Gamma$, and in the variance are all of order $x^{\alpha_1}$. The sign of $\Delta$ is a horse race among $\Sigma$, $\alpha_1$, and the concavity factor $\alpha_2(\alpha_2-1)$, as in the multiplicative model (which is closer to $\alpha_1$ near one, where $f_{zz}=0$).
 
 \section{Discussion}
 
 The multiplicative technology $txz'$ makes $\operatorname{Var}(c')$ of order $x^2$. The certainty-equivalent and precautionary gaps therefore remain the same order as $x\to\infty$, and a single crossing can occur when $\Sigma/\mu$ is large enough. That knife-edge scaling is why the original proposition can deliver high-income crowd-in.
 
-Under the CRS CES~\eqref{eq:ces-f}, the same qualitative conclusion requires $\rho>1$ (complements) together with condition~\eqref{eq:ces-sigma-star}, which is not implied by a large $\Sigma$ alone. Even then the high-income crowd-in is weaker than in the multiplicative model: because $\varphi_t=O(x^{1-\rho})\to 0$, $\Delta$ is positive but vanishes as $x\to\infty$, whereas under $txz'$ the gap $\Delta$ grows linearly in $x$. If $\rho\le 0$, both channels crowd out saving and the sign flip disappears.
+Under the CRS CES~\eqref{eq:ces-f}, the same qualitative conclusion requires $\rho>1$ (complements) together with condition~\eqref{eq:ces-sigma-star}, which is not implied by a large $\Sigma$ alone. Even then the high-income crowd-in is weaker than in the multiplicative model: because $\partial\varphi/\partial t=O(x^{1-\rho})\to 0$, $\Delta$ is positive but vanishes as $x\to\infty$, whereas under $txz'$ the gap $\Delta$ grows linearly in $x$. If $\rho<1$, skill dominates as $x\to\infty$ and $\Delta/x$ converges to the CE limit, so high-income crowd-in disappears.
 
 \begin{center}
 \begin{tabular}{lll}
 \toprule
 $\rho$ & Exposure $f_z$ vs.\ skill & Effect of part-time training on saving \\
 \midrule
-$\rho<0$ & falls & $\Delta<0$ for all $x$ (no crowd-in) \\
+$\rho<0$ & falls & $\Delta<0$ for $x\le\underline u/t$; $\Delta/x\to$ CE limit $<0$ \\
 $\rho=0$ & flat & $\Delta<0$ for all $x$ (no crowd-in) \\
 $0<\rho<1$ & rises, slowly & CE wins as $x\to\infty$; high-$x$ crowd-in fails \\
-$\rho=1$ & rises with income & horse race in $\Sigma$; original logic possible \\
+$\rho=1$ & rises with income & horse race in $\Sigma$ and $f_{zz}$; original logic possible \\
 $\rho>1$ & rises, strongly & original result: low-$x$ out, high-$x$ in, if~\eqref{eq:ces-sigma-star} holds \\
 \bottomrule
 \end{tabular}
