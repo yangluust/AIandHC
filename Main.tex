@@ -284,7 +284,7 @@ A growing body of literature suggests that AI and automation may contribute to r
 \noindent
 The remainder of the paper proceeds as follows. Section 2 presents motivating evidence on how technological change affects the skill premium and the skill threshold for high-sector entry. Section 3 introduces the model environment. Section 4 analyzes household decision-making using a two-period version of the model, clarifying the main mechanisms. Section 5 presents the fully specified quantitative model and its calibration to key features of the U.S. economy, including household heterogeneity. Section 6 examines the aggregate and distributional impacts of AI in the baseline experiment, while Section 7 considers the effects of AI when sectoral skill requirements change. Section 8 concludes.
 
-\section{Motivating Evidence: Technological Change, the Skill Premium, and the High-Sector Skill Threshold}
+\section{Evidence on Technological Change}
 \label{sec:evidence}
 This section presents evidence on two effects of technological change on the labor market. The first is a change in relative earnings across skill groups: workers at the top, and in some periods and countries those at the bottom, gain relative to workers in the middle. The second is a rise in the skill required to enter high-skill work. We begin with the wave of computerization that preceded AI, for which the evidence concerns the first effect, and then turn to AI, for which evidence on both effects is emerging.
 
@@ -296,15 +296,9 @@ The first is a direct productivity gain for high-skill workers. Computers substi
 The second is an indirect gain for low-skill service workers through demand. Computers neither complement nor substitute for manual service tasks, but the demand for these services is price inelastic and income elastic, so productivity growth elsewhere raises it by raising incomes \citep{Baumol1967, Clark1951, Autor2015}. High earners matter in particular, because they spend a larger share of their budgets on services that substitute for home production \citep{Manning2004, Mazzolari2013}. \citet{Mazzolari2013} estimate that this channel explains one-third of the growth in noncollege employment in low-skill services in the United States in the 1990s.
 
 \subsection{Artificial intelligence}
-While the full impact of AI on the labor market remains to be seen, there is a growing consensus around two major effects.
+Emerging evidence suggests that AI affects workers differently across the skill distribution. Productivity gains depend on both task complexity and worker expertise. The experiments surveyed by \citet{calvino_effects_2025} show that AI can narrow productivity gaps on simpler tasks, but that workers with greater digital proficiency or task-specific experience gain more on complex tasks. Related firm-level evidence points in the same direction. \citet{aghion2019} find a wage premium for low-skilled workers employed by more innovative firms. \citet{de_souza_artificial_2025} show that AI adoption in Brazilian firms raises employment among low-skilled production workers while reducing employment and wages in middle-wage office occupations. At the top of the skill distribution, \citet{asam_generative_2025} find that GitHub Copilot allows software startups to raise initial funding 19\% faster with 20\% fewer developers, with larger gains among startups led by more experienced founders. Together, these findings suggest that AI can raise productivity at both ends of the skill distribution relative to the middle, while the gains at the top depend increasingly on expertise.
 
-First, AI complements high-skill workers, substitutes for routine middle-skill tasks, and augments some lower-skill work. Recent experimental evidence surveyed by \citet{calvino_effects_2025} shows that workers' productivity gains from AI depend on their skill levels and experience. On simpler tasks where AI performs well, the technology can narrow the productivity gap between experienced and less experienced workers. However, for more complex tasks that AI cannot yet perform effectively, those with greater digital proficiency or task-specific experience achieve higher productivity gains, as successful use of AI in these settings requires more advanced skills and experience that involves understanding AI's capabilities and limitations.
-
-Firm-level evidence reveals similar patterns. \citet{aghion2019} documents that the average worker in low-skilled occupations receives a significant wage premium when employed by a more innovative firm. \citet{de_souza_artificial_2025} finds that the adoption of AI in Brazilian firms increases employment for low-skilled production workers but reduces employment and wages for middle-wage office workers. \citet{asam_generative_2025} report that GitHub Copilot enables software startups to raise initial funding 19\% faster with 20\% fewer developers, and that these productivity gains disproportionately benefit startups with more experienced founders.
-
-\vspace{0.5cm}
-\noindent
-Second, AI may raise the effective skill threshold for high-sector entry, thereby reducing the set of workers who qualify for high-sector employment. Recent labor market data highlight the disproportionate impact of AI on entry-level employment opportunities. \citet{bloomberg2025} reports that, in the words of Matt Sigelman, president of the Burning Glass Institute, ``Demand for junior hires in many college-level roles is already declining, even as demand for experienced hires in the same jobs is on the rise.'' According to \citet{reveliolabs2025}, postings for entry-level jobs in the US declined by about 35\% since January 2023, with roles more exposed to AI experiencing even steeper reductions. \citet{klein_teeselink_ai_2026} find similar patterns in job posting data across 39 countries. Moreover, they show that occupations where AI exposure is concentrated in low-expertise tasks experience an increase in advertised salaries, reflecting rising expertise requirements for these occupations.
+AI may also raise the skill threshold for entry into high-skill work. \citet{bloomberg2025} reports declining demand for junior hires in many college-level occupations even as demand for experienced workers rises. Consistent with this pattern, \citet{reveliolabs2025} reports that U.S. entry-level job postings fell by about 35\% after January 2023, with larger declines in occupations more exposed to AI. Using job postings from 39 countries, \citet{klein_teeselink_ai_2026} similarly find that AI exposure reduces hiring and that occupations in which AI automates low-expertise tasks advertise higher salaries, indicating higher expertise requirements.
 
 \section{Model Environment }
 \label{sec:model}
@@ -374,13 +368,13 @@ h_{t+1}=y_te_t + (1-\delta)h_t
 where $\delta$ is human capital's depreciation rate. We interpret $y_t e_t$ as effective human-capital investment, with $y_t$ capturing a learning-ability shock.\footnote{The learning ability shock $y_t$ is likely to be correlated with the labor productivity shock $z_t$ in reality. In our quantitative analysis, we assume they are perfectly correlated to reduce the dimensionality of the state space. For readers interested in the two-period model under this perfect-correlation assumption, Appendix~\ref{appendix:decision_rule_diagram} displays the corresponding decision rule diagram.}
 
 
-\subsection{AI Shock}
-AI stands apart from previous waves of automation or computerization because it is capable of performing complex, cognitive, and non-routine tasks that previously required significant education and expertise. Section~\ref{sec:evidence} documents two effects of AI on the labor market: it changes the skill premium across sectors, and it raises the effective skill threshold for high-sector entry. We model these effects as two components of an anticipated AI shock occurring in a future period: a baseline component that changes the skill premium and an additional component that reduces accessibility to the high sector. 
+\subsection{Technological Change}
+Section~\ref{sec:evidence} documents two ways in which technological change affects the labor market: it changes skill premia across sectors and may raise the effective skill threshold for high-sector entry. We consider two anticipated technological changes occurring in a future period. Computerization operates through the first effect, whereas AI combines changes in skill premia with a higher threshold for high-sector employment.
 
-\subsubsection{Baseline component: AI changes skill premium}
-Suppose an AI shock is expected to boost labor productivity in both the low and high sectors in a future period, while leaving the middle sector unaffected. We capture this impact on sectoral productivity through the parameter $\gamma\in(0,1)$:
+\subsubsection{Computerization: effects on the skill premium}
+Suppose computerization is expected to raise earnings in the low and high sectors relative to the middle sector in a future period. For high-skill workers, this gain arises from direct productivity complementarity; for low-skill service workers, it arises indirectly through higher demand. We represent both channels in reduced form as changes in sectoral productivity through the parameter $\gamma\in(0,1)$:
 \begin{equation}
-    \label{eq:xAI}
+\label{eq:xComputerization}
 x(h')=\left \{ 
 \begin{array}{cl}
 1-\lambda + \gamma \lambda & \text{low sector if }h'<h_{M} \\ 
@@ -389,14 +383,14 @@ x(h')=\left \{
 \end{array}%
 \right. 
 \end{equation}
-where $h'$ denotes human capital in the future period. In this baseline component, the AI shock raises average labor productivity, diminishes the earnings premium for the middle sector, and increases the earnings premium for the high sector relative to the middle sector.
+where $h'$ denotes human capital in the future period. Computerization raises average labor productivity, narrows the middle-sector earnings premium over the low sector, and increases the high-sector earnings premium over the middle sector.
 
 
-\subsubsection{Additional component: AI raises the bar for high-sector entry}
-Suppose an AI shock also raises the threshold for high-sector employment from $h_H$ to $h_H'$ in a future period. Future sectoral productivity is thus given by:
+\subsubsection{AI: effects on the skill premium and high-sector entry}
+AI produces the same changes in sectoral skill premia as computerization and additionally raises the threshold for high-sector employment from $h_H$ to $h_H'$ in a future period. Future sectoral productivity is thus given by:
 \begin{equation}
     \label{eq:xAI_expand}
-x^{AI+}(h')=\left\{ 
+x^{AI}(h')=\left\{ 
 \begin{array}{cl}
 1-\lambda + \gamma \lambda & \text{low sector if }h'<h_{M} \\ 
 1 & \text{middle sector if }h_{M} \leq h'<h_{H}' \\ 
@@ -404,7 +398,7 @@ x^{AI+}(h')=\left\{
 \end{array}%
 \right. 
 \end{equation}
-As a result, some households whose human capital falls between the old and new thresholds, that is, $h_H < h' < h_H'$, will be reclassified from high-sector to middle-sector employment. 
+This specification therefore combines the skill-premium effect with a higher entry threshold. As a result, some households whose human capital falls between the old and new thresholds, that is, $h_H < h' < h_H'$, will be reclassified from high-sector to middle-sector employment. 
 
 
 \section{Household Decisions in a Two-Period Model}
@@ -682,61 +676,61 @@ If the idiosyncratic risk is large enough, i.e., $\frac{\Sigma}{\mu}>\max\{\sigm
     for $x<\min\{x^*(a,t),\hat{x}(a,t)\}$, $e=e_H$ lowers saving $\Delta_{\text{full-time}}(x,a;t>1)<0$; for $x>\max\{x^*(a,t),\hat{x}(a,t)\}$, $e=e_H$ raises saving $\Delta_{\text{full-time}}(x,a;t>1)>0$.
 \end{proposition}
 
-\subsection{The Effects of an Anticipated Period-2 AI Adoption}
-We assume that an AI adoption is anticipated to occur in period 2 and study how it affects the household's decisions in period 1. 
+\subsection{The Effects of Anticipated Period-2 Technological Change}
+We study how households adjust their period-1 decisions when technological change is anticipated to occur in period 2. As in Section~3.3, we first consider computerization, which changes sectoral skill premia, and then AI, which combines the skill-premium effect with a higher threshold for high-sector entry.
 
-\subsubsection{The effects of skill premium change}
-As specified in \eqref{eq:xAI}, the baseline AI component lowers the relative earnings advantage of the middle sector in period 2 while increasing it for the high sector.
+\subsubsection{Computerization: effects of the skill-premium change}
+As specified in \eqref{eq:xComputerization}, computerization lowers the relative earnings advantage of the middle sector in period 2 while increasing it for the high sector.
 
 
 \paragraph{Human capital investment:} 
-The AI adoption lowers the incentive to work in the middle sector in period 2. Consequently, households with $h < h_M/(1-\delta)$ reduce their human capital investment, while those with $h > h_M/(1-\delta)$ increase it. The effect is formalized in the following proposition.
+Computerization lowers the incentive to work in the middle sector in period 2. Consequently, households with $h < h_M/(1-\delta)$ reduce their human capital investment, while those with $h > h_M/(1-\delta)$ increase it. The effect is formalized in the following proposition.
 
-\begin{proposition}\label{prop:AI_human_capital}
-An anticipated AI adoption decreases human capital investment among households with $h < h_M/(1-\delta)$, but increases it among those with $h > h_M/(1-\delta)$. Specifically, $\overline{z}^L_{full}$ and $\overline{z}^L_{part}$ decrease with $\gamma$, while $\overline{z}^M_{full}$ and $\overline{z}^M_{part}$ increase with $\gamma$.
+\begin{proposition}\label{prop:computerization_human_capital}
+An anticipated computerization shock decreases human capital investment among households with $h < h_M/(1-\delta)$, but increases it among those with $h > h_M/(1-\delta)$. Specifically, $\overline{z}^L_{full}$ and $\overline{z}^L_{part}$ decrease with $\gamma$, while $\overline{z}^M_{full}$ and $\overline{z}^M_{part}$ increase with $\gamma$.
 \end{proposition}
 \begin{proof}
     See Appendix~\ref{appsec: proofs}.
 \end{proof}
 
-\noindent The AI adoption influences labor supply and saving through two main channels: directly, by altering households’ period-2 labor income, and indirectly, by affecting their human capital investment decisions. In what follows, we focus on the indirect effects, while the more standard direct channel is discussed in Appendix \ref{appsec: AIeffects}.
+\noindent Computerization influences labor supply and saving through two main channels: directly, by altering households’ period-2 labor income, and indirectly, by affecting their human capital investment decisions. In what follows, we focus on the indirect effects, while the more standard direct channel is discussed in Appendix \ref{appsec:computerization-effects}.
 
 \paragraph{Labor supply:} Because full-time training and labor supply compete for time, households with $h<h_M/(1-\delta)$ shift away from full-time training and supply more labor in the first period, while households with $h>h_M/(1-\delta)$ become more likely to engage in full-time training and thus reduce period-1 labor supply. 
 
-\paragraph{Saving:} As established in Propositions \ref{prop:dadt} and \ref{prop:fulltime}, investing in human capital tends to crowd out saving for low-income households, but crowds in saving for high-income households. Therefore, when the AI adoption leads low-income households ($h < h_M/(1-\delta)$) to stop investing, and encourages high-income households ($h > h_M/(1-\delta)$) to start investing, optimal saving \emph{increases} for both groups. 
+\paragraph{Saving:} As established in Propositions \ref{prop:dadt} and \ref{prop:fulltime}, investing in human capital tends to crowd out saving for low-income households, but crowds in saving for high-income households. Therefore, when computerization leads low-income households ($h < h_M/(1-\delta)$) to stop investing, and encourages high-income households ($h > h_M/(1-\delta)$) to start investing, optimal saving \emph{increases} for both groups. 
 
 
 
-\subsubsection{The effects of raising the high-sector cutoff}\label{sec:AI_raising_high_sector_cutoff}
-The additional component of the AI adoption raises the high-sector cutoff from $h_H$ to $h_H'>h_H$ in period 2 (see \eqref{eq:xAI_expand}), which in turn increases the period-1 human capital thresholds required to access the high sector with any effort level $e \in \{e_L, e_H\}$. Specifically, the upper bounds for non-learners ($\underline{h}_H(y)$), full-time learners ($\overline{h}_H(y)$), and part-time learners ($h_H\frac{1}{1-\delta}$) all rise by $(h_H' - h_H)\frac{1}{1-\delta}$.
+\subsubsection{AI: effects of the skill-premium change and a higher high-sector cutoff}\label{sec:AI_raising_high_sector_cutoff}
+AI combines the skill-premium change in \eqref{eq:xComputerization} with an increase in the high-sector cutoff from $h_H$ to $h_H'>h_H$ in period 2 (see \eqref{eq:xAI_expand}). The higher cutoff increases the period-1 human capital thresholds required to access the high sector with any effort level $e \in \{e_L, e_H\}$. Specifically, the upper bounds for non-learners ($\underline{h}_H(y)$), full-time learners ($\overline{h}_H(y)$), and part-time learners ($h_H\frac{1}{1-\delta}$) all rise by $(h_H' - h_H)\frac{1}{1-\delta}$.
 
 As a result, some households that previously could have remained in the high sector with $e=0$ under the original cutoff $h_H$ (i.e., those with $h'(0) > h_H$) may now find themselves reclassified into the middle sector if $h'(0) \in (h_H, h_H')$. For these households, the higher cutoff $h_H'$ in period 2 reduces the attractiveness of choosing $e=0$ and instead creates an incentive to invest in human capital to remain in the high sector -- provided that attaining $h_H'$ is feasible.
 
 Conversely, for households for whom $h_H'$ is unattainable even with the maximum effort ($e = e_H$), the raised cutoff diminishes the returns to training for the high sector, leading these households to opt for $e=0$ in period 1.
 
 \paragraph{Churning effect}
-Beyond the effect of the baseline $\gamma$-only shock (Proposition~\ref{prop:AI_human_capital}), the introduction of the $h_H'$ component generates a \textit{churning} effect that causes some households to transition between different learner types.
+Beyond the skill-premium effect of computerization (Proposition~\ref{prop:computerization_human_capital}), the higher cutoff under AI generates a \textit{churning} effect that causes some households to transition between different learner types.
 
 Specifically, it shifts some high-sector households with $h_H\frac{1}{1-\delta} < h < h_H'\frac{1}{1-\delta}$ from being non-learners to becoming part-time or full-time learners, depending on whether $h_H'$ is attainable through part-time or full-time investment.
 
 Similarly, it reclassifies households with $h_M\frac{1}{1-\delta} \leq h < h_H\frac{1}{1-\delta}$ across different learner types: some part-time learners may become full-time learners if $h_H'$ is attainable, while others—whether previously part-time or full-time learners—may become non-learners if achieving $h_H'$ is no longer feasible.
 
 
-\paragraph{Human capital investment and labor supply}Conditional on a given learner type, however, the within-type cutoffs in $z$ that determine labor supply and human capital investment remain unchanged from the baseline $\gamma$-only shock. The main effect of $h_H'$ is therefore to modify which learner type applies to each household.
+\paragraph{Human capital investment and labor supply} Conditional on a given learner type, however, the within-type cutoffs in $z$ that determine labor supply and human capital investment remain unchanged from the skill-premium-only computerization shock. The main effect of $h_H'$ is therefore to modify which learner type applies to each household.
 
  
 
 \paragraph{Saving}
-The \emph{churning} effect from the $h_H'$ component also affects households' saving behavior, since changes in learner type lead to different human capital investment decisions and, consequently, to different saving outcomes. For those who increase their human capital investment due to the $h_H'$ component, their saving changes by $\Delta(x,a;t)$, $\Delta_H(x,a;t)$ or $\Delta_{\text{full-time}}(x,a;t)$ with $t>1$. For those who decrease their human capital investment, their saving changes by $-\Delta(x,a;t)$ or $-\Delta_{\text{full-time}}(x,a;t)$.
+The \emph{churning} effect from the higher cutoff also affects households' saving behavior, since changes in learner type lead to different human capital investment decisions and, consequently, to different saving outcomes. For those who increase their human capital investment because of the higher cutoff, their saving changes by $\Delta(x,a;t)$, $\Delta_H(x,a;t)$ or $\Delta_{\text{full-time}}(x,a;t)$ with $t>1$. For those who decrease their human capital investment, their saving changes by $-\Delta(x,a;t)$ or $-\Delta_{\text{full-time}}(x,a;t)$.
 
-For households whose human capital investment remains unchanged, their saving responses largely mirror those under the baseline $\gamma$-only shock (Appendix \ref{appsec: AIeffects_saving}), with one notable exception: some households with $h_H\frac{1}{1-\delta} < h < h_H'\frac{1}{1-\delta}$ are reclassified to the middle sector absent any human capital investment. As a result, they anticipate lower period-2 income compared to the $\gamma$-only shock, leading to a change in their saving given by $\Delta(x,a;t<1)$.
+For households whose human capital investment remains unchanged, their saving responses largely mirror those under the skill-premium-only computerization shock (Appendix \ref{appsec:computerization-effects-saving}), with one notable exception: some households with $h_H\frac{1}{1-\delta} < h < h_H'\frac{1}{1-\delta}$ are reclassified to the middle sector absent any human capital investment. As a result, they anticipate lower period-2 income than under computerization, leading to a change in their saving given by $\Delta(x,a;t<1)$.
 
 \subsection{Limitations of the two-period model}
-Up to this point, our analysis has focused on how AI influences household-level decisions regarding human capital investment, labor supply, and saving within the framework of a two-period model. While this provides valuable insights into individual behavioral responses, understanding the broader, economy-wide implications of AI requires moving to a more comprehensive setting -- a quantitative model with an infinite time horizon, endogenous asset accumulation, and general equilibrium feedback.
+Up to this point, our analysis has focused on how anticipated technological change influences household-level decisions regarding human capital investment, labor supply, and saving within the framework of a two-period model. While this provides valuable insights into individual behavioral responses to technological change, understanding their broader, economy-wide implications requires moving to a more comprehensive setting -- a quantitative model with an infinite time horizon, endogenous asset accumulation, and general equilibrium feedback.
 
-\paragraph{General equilibrium (GE) effects} When households adjust their investment in human capital, labor supply, and savings in response to AI, these changes aggregate up to affect the total supply of effective labor and capital in the economy. As these aggregates shift, they exert downward or upward pressure on the wage rate and the interest rate, feeding back into each household’s optimization problem. Thus, general equilibrium effects capture the intricate loop by which individual decisions shape, and are shaped by, the macroeconomic environment.
+\paragraph{General equilibrium (GE) effects} When households adjust their investment in human capital, labor supply, and savings in response to technological change, these changes aggregate up to affect the total supply of effective labor and capital in the economy. As these aggregates shift, they exert downward or upward pressure on the wage rate and the interest rate, feeding back into each household’s optimization problem. Thus, general equilibrium effects capture the intricate loop by which individual decisions shape, and are shaped by, the macroeconomic environment.
 
-\paragraph{Composition effects} Endogenizing human capital investment injects dynamism into how households sort themselves among the three skill sectors. When an AI adoption occurs, individuals may choose to retrain, upskill, or even move to lower-skilled work, reshaping the distribution of labor across sectors. This shifting composition changes the relative size of each sector, with significant consequences for both aggregate outcomes and the distributional effects of AI.
+\paragraph{Composition effects} Endogenizing human capital investment injects dynamism into how households sort themselves among the three skill sectors. When technological change occurs, individuals may choose to retrain, upskill, or even move to lower-skilled work, reshaping the distribution of labor across sectors. This shifting composition changes the relative size of each sector, with significant consequences for both aggregate outcomes and the distributional effects of technological change.
 
 
 \section{A Full Dynamic Quantitative Model \protect\label{sec:quant_model}}
@@ -877,7 +871,7 @@ distribution. The quintile shares are not directly targeted in the calibration.
 
 \subsection{AI Shock}
 
-The baseline component of AI is modeled as in (\ref{eq:xAI}), with $\gamma=0.3$. Under this specification, AI increases the productivity of low-sector workers by 7.5\% and high-sector workers by 5\%, while leaving the middle sector unaffected. Given the employment distribution in the initial steady state, these changes imply that AI raises average labor productivity in the economy by 4\%, assuming households do not adjust their behavior. This formulation captures the core idea that AI boosts overall labor productivity \parencites{Acemoglu2019a}, while at the same time narrowing the earnings premium for the middle sector and increasing it for the high sector relative to the middle sector.
+The baseline component of AI is modeled as in (\ref{eq:xComputerization}), with $\gamma=0.3$. Under this specification, AI increases the productivity of low-sector workers by 7.5\% and high-sector workers by 5\%, while leaving the middle sector unaffected. Given the employment distribution in the initial steady state, these changes imply that AI raises average labor productivity in the economy by 4\%, assuming households do not adjust their behavior. This formulation captures the core idea that AI boosts overall labor productivity \parencites{Acemoglu2019a}, while at the same time narrowing the earnings premium for the middle sector and increasing it for the high sector relative to the middle sector.
 
 The additional component of AI is a rise of human-capital threshold between the middle and high sectors as in \eqref{eq:xAI_expand}. We calibrate the new threshold $h_H'$ such that the middle-sector population share in the initial steady state is increased from 40\% to 45\%. In other words, 5\% population will be reclassified out of high-sector employment due to the AI adoption if their human capital remains the same.
 
@@ -907,7 +901,7 @@ Changes in earnings premiums incentivize households to adjust their human capita
 Figure \ref{fig:hc_dist} compares the initial and new steady-state human capital distributions, highlighting how households reallocate across sectors after the AI adoption. The x-axis reports human capital levels and the y-axis shows the mass of households at each level; the red and blue vertical lines indicate the low--middle and middle--high sector cutoffs, respectively.
 
 
-The gray shaded area indicates the overlap between the initial and new steady-state distributions. Within each sector, the distribution is left-skewed, consistent with human capital investment being concentrated among households near sectoral cutoffs; as illustrated by the decision rule in Figure \ref{fig:rule-diagram}, these households invest to move up or remain in more skilled sectors. The blue shaded area captures households exiting the middle sector after the AI adoption, and the pink shaded areas show where this mass is reallocated in the new steady state---toward the lower end of the low sector and the lower end of the high sector. This reallocation pattern highlights a divergence in human capital investment behavior across households. Proposition~\ref{prop:AI_human_capital} provides the formal characterization of this mechanism.
+The gray shaded area indicates the overlap between the initial and new steady-state distributions. Within each sector, the distribution is left-skewed, consistent with human capital investment being concentrated among households near sectoral cutoffs; as illustrated by the decision rule in Figure \ref{fig:rule-diagram}, these households invest to move up or remain in more skilled sectors. The blue shaded area captures households exiting the middle sector after the AI adoption, and the pink shaded areas show where this mass is reallocated in the new steady state---toward the lower end of the low sector and the lower end of the high sector. This reallocation pattern highlights a divergence in human capital investment behavior across households. Proposition~\ref{prop:computerization_human_capital} provides the formal characterization of this mechanism.
 
 
  \begin{figure}
@@ -942,7 +936,7 @@ At the same time, human capital accumulation becomes more concentrated in a smal
 An important implication of the human-capital response to AI is job polarization. Figure \ref{fig:tr_share} illustrates the transition paths of sectoral population shares and employment rates. The middle sector contracts sharply: its population share falls by about 13\%, and its employment rate declines by 16\%. By contrast, both the low and high sectors experience increases in population shares and employment. Taken together, these dynamics imply a reallocation of \emph{workers} away from the middle sector and toward the low and high sectors after AI is introduced.
 
 \paragraph{Voluntary job polarization}
-This reallocation is consistent with the standard job-polarization pattern documented in the literature \parencites{Goos2014}, in which AI and automation disproportionately displace tasks typically performed by middle-skill workers. Our model, however, adds a complementary channel. Households can begin leaving the middle sector even before AI is implemented by adjusting their human-capital investment decisions: many middle-sector workers choose non-employment in order to invest in skills that improve their position in the post-AI labor market.\footnote{To highlight this mechanism, the model deliberately abstracts from any direct negative effect of AI on middle-sector workers.} This mechanism is formally characterized in Proposition~\ref{prop:AI_human_capital} in the two-period model above.
+This reallocation is consistent with the standard job-polarization pattern documented in the literature \parencites{Goos2014}, in which AI and automation disproportionately displace tasks typically performed by middle-skill workers. Our model, however, adds a complementary channel. Households can begin leaving the middle sector even before AI is implemented by adjusting their human-capital investment decisions: many middle-sector workers choose non-employment in order to invest in skills that improve their position in the post-AI labor market.\footnote{To highlight this mechanism, the model deliberately abstracts from any direct negative effect of AI on middle-sector workers.} This mechanism is formally characterized in Proposition~\ref{prop:computerization_human_capital} in the two-period model above.
 
 \paragraph{Employment flows more toward the low sector}
 A second result is that employment rises much more in the low sector than in the high sector. In the new steady state, the low-sector employment rate increases by 12\%, whereas the high-sector employment rate rises by only 0.5\%. This asymmetry indicates that reallocation out of the middle sector is tilted toward low-sector employment.
@@ -1298,19 +1292,19 @@ Households with $h \geq h_H\frac{1}{1-\delta}$ are non-learners, and have their 
 \label{fig:e-digram_yequalz}
 \end{figure}
 
-\section{Effects of baseline AI adoption in two-period model}\label{appsec: AIeffects}
+\section{Effects of computerization in the two-period model}\label{appsec:computerization-effects}
 
-The baseline AI shock is defined in \eqref{eq:xAI}. In this section, we examine how this shock directly affects labor supply and saving through its effect on period-2 labor income.
+The computerization shock is defined in \eqref{eq:xComputerization}. In this section, we examine how this shock directly affects labor supply and saving through its effect on period-2 labor income.
 
 \subsection{Effects on labor supply} 
 
-The AI adoption raises period-2 labor income for households who will work in the low or high sector, leading to a positive income effect that reduces their labor supply in period 1. 
+Computerization raises period-2 labor income for households who will work in the low or high sector, leading to a positive income effect that reduces their labor supply in period 1. 
 
 
 
-\subsection{Effects on saving when human capital investment is unchanged}\label{appsec: AIeffects_saving}
+\subsection{Effects on saving when human capital investment is unchanged}\label{appsec:computerization-effects-saving}
 
-The effect of AI adoption on their saving can be analyzed as if we are varying the parameter $t$ in the functions $\Delta(x,a;t)$, defined in \eqref{eq:dadt_integral}, and $\Delta_{H}(x,a;t)$, defined in \eqref{eq:dadt_fulltime}. 
+The effect of computerization on their saving can be analyzed as if we are varying the parameter $t$ in the functions $\Delta(x,a;t)$, defined in \eqref{eq:dadt_integral}, and $\Delta_{H}(x,a;t)$, defined in \eqref{eq:dadt_fulltime}. 
 
 \begin{proposition}\label{prop:Delta}
     $\Delta_{H}(x,a;t)$ is increasing in $t$. $\Delta(x,a;t)$ is convex in $t$:
@@ -1325,24 +1319,24 @@ The effect of AI adoption on their saving can be analyzed as if we are varying t
 
 
 \paragraph{Those who stay in the same sector}
-For middle-sector households, the AI adoption leaves both their incomes and saving unchanged.
+For middle-sector households, computerization leaves both their incomes and saving unchanged.
 
-Low-sector and high-sector households experience an increase in period-2 labor income, $x'$, as a result of the AI shock. If they can remain in the same sector via part-time training or without any additional human capital investment, the effect of the AI shock on their saving mirrors that of part-time training, $\Delta(x,a;t)$, since the AI shock raises $x'$ (i.e., $t>1$). As established in Proposition \ref{prop:dadt}, $\Delta(x,a;t)$ has opposite signs for low-income and high-income households. Thus, the AI shock \textit{crowds out} saving for low-sector households while \textit{crowding in} saving for high-sector households.
+Low-sector and high-sector households experience an increase in period-2 labor income, $x'$, as a result of computerization. If they can remain in the same sector via part-time training or without any additional human capital investment, the effect of computerization on their saving mirrors that of part-time training, $\Delta(x,a;t)$, since computerization raises $x'$ (i.e., $t>1$). As established in Proposition \ref{prop:dadt}, $\Delta(x,a;t)$ has opposite signs for low-income and high-income households. Thus, computerization \textit{crowds out} saving for low-sector households while \textit{crowding in} saving for high-sector households.
 
-For households who must undertake full-time training to remain in the high sector, $\Delta_{H}(x,a;t)$ captures the additional effect of such training on saving. In this case, a higher $x'$—brought about by the AI shock—corresponds to an increase in $t$, further boosting $\Delta_{H}(x,a;t)$ (Proposition \ref{prop:Delta}). Consequently, the AI shock \textit{crowds in} saving for high-sector households in this scenario as well.
-
-
-\paragraph{Those who upskill} For low-sector households, saving behavior remains unchanged, as the AI shock does not affect their future productivity after upskilling.
-
-For the middle-sector households who upskill via part-time training, their saving changes by $\Delta(x,a;t)$ with $t>1$. The AI shock boosts their future productivity gain from $\lambda$ to $(1+\gamma)\lambda$, which corresponds to increasing $t$ to $t'>1$. According to Proposition \ref{prop:Delta}, if the pre-shock effect of part-time training on saving is positive, the AI shock will \textit{raise} saving. If this effect is negative, the overall impact of the AI shock on saving becomes ambiguous.
-
-For the middle-sector households who upskill via full-time training, there is an \textit{additional positive effect} of the AI shock on their saving, because a higher $x'$ increases $\Delta_{H}(x,a;t)$ (Proposition \ref{prop:Delta}).
+For households who must undertake full-time training to remain in the high sector, $\Delta_{H}(x,a;t)$ captures the additional effect of such training on saving. In this case, a higher $x'$—brought about by computerization—corresponds to an increase in $t$, further boosting $\Delta_{H}(x,a;t)$ (Proposition \ref{prop:Delta}). Consequently, computerization \textit{crowds in} saving for high-sector households in this scenario as well.
 
 
+\paragraph{Those who upskill} For low-sector households, saving behavior remains unchanged, as computerization does not affect their future productivity after upskilling.
 
-\paragraph{Those who downskill} Downskilling is caused by human capital depreciation. For high-sector households who transition downward, the AI shock leaves their future productivity -- and thus their saving -- unchanged.
+For the middle-sector households who upskill via part-time training, their saving changes by $\Delta(x,a;t)$ with $t>1$. Computerization boosts their future productivity gain from $\lambda$ to $(1+\gamma)\lambda$, which corresponds to increasing $t$ to $t'>1$. According to Proposition \ref{prop:Delta}, if the pre-shock effect of part-time training on saving is positive, computerization will \textit{raise} saving. If this effect is negative, the overall impact of computerization on saving becomes ambiguous.
 
-For middle-sector households who downskill to the low sector, their saving changes by $\Delta(x,a;t)$ with $t<1$. The AI shock mitigates their future productivity loss by reducing it from $\lambda$ to $(1-\gamma)\lambda$, effectively increasing $t$ to a new value $t'<1$. According to Proposition \ref{prop:Delta}, if the pre-shock effect $\Delta(x,a;t)$ is positive, the AI shock will \textit{reduce} saving. If this effect is negative, however, the overall impact of the AI shock on saving is ambiguous.
+For the middle-sector households who upskill via full-time training, there is an \textit{additional positive effect} of computerization on their saving, because a higher $x'$ increases $\Delta_{H}(x,a;t)$ (Proposition \ref{prop:Delta}).
+
+
+
+\paragraph{Those who downskill} Downskilling is caused by human capital depreciation. For high-sector households who transition downward, computerization leaves their future productivity -- and thus their saving -- unchanged.
+
+For middle-sector households who downskill to the low sector, their saving changes by $\Delta(x,a;t)$ with $t<1$. Computerization mitigates their future productivity loss by reducing it from $\lambda$ to $(1-\gamma)\lambda$, effectively increasing $t$ to a new value $t'<1$. According to Proposition \ref{prop:Delta}, if the pre-shock effect $\Delta(x,a;t)$ is positive, computerization will \textit{reduce} saving. If this effect is negative, however, the overall impact of computerization on saving is ambiguous.
 
 
 
@@ -1466,7 +1460,7 @@ Moreover, $\Delta_H(x,a;t)>0$ implies that
 \frac{\partial \Delta_H(x,a;t)}{\partial x} >0.
 \]
 
-\subsection{Proof of Proposition \ref{prop:AI_human_capital}}
+\subsection{Proof of Proposition \ref{prop:computerization_human_capital}}
 The relevant upper bounds of $z$ for positive human capital investment are functions of $\gamma$ (to the first order approximation):
 \begin{align*}
     \overline{z}^L_{full}(a;\gamma)&= \overline{z}^L_{full}(a;\gamma=0) - \gamma \lambda  \frac{w'z'}{w\left(1-\mathbbm{1}_{h < h_M}\lambda\right)(1+r')}\\
