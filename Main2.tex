@@ -1,0 +1,1811 @@
+\documentclass[12pt,english]{article}
+
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[letterpaper,margin=1in]{geometry}
+
+\usepackage{ae,aecompl}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{mathtools}
+\mathtoolsset{showonlyrefs=true}
+\usepackage{amsthm}
+\usepackage{thmtools}
+\usepackage{dsfont}
+\newcommand{\mathbbm}{\mathds}
+
+\usepackage{subcaption}
+
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{tikz}
+\usetikzlibrary{patterns}
+\usepackage{standalone}
+\usepackage{fourier}
+\usepackage{microtype}
+\usepackage{nicefrac}
+\usepackage{setspace}
+\usepackage{rotfloat}
+\usepackage[normalem]{ulem}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{anyfontsize}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{adjustbox}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{siunitx}
+\usepackage[left]{lineno}
+\usepackage{csquotes}
+\usepackage{appendix}
+\usepackage{import}
+
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{table,dvipsnames}{xcolor}
+\usepackage{xcolor}
+
+\definecolor{darkred}{rgb}{0.55, 0.0, 0.0}
+\definecolor{darkblue}{rgb}{0.0, 0.0, 0.55}
+
+\usepackage[unicode=true,breaklinks=true]{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=darkred,
+    citecolor=darkblue,
+    urlcolor=darkblue
+}
+\usepackage{cleveref}
+
+\usepackage[style=authoryear,backend=biber,natbib=true,maxcitenames=2,uniquelist=false,url=false,doi=false,eprint=false,isbn=false]{biblatex}
+\addbibresource{AI.bib}
+
+\DeclareNameAlias{sortname}{family-given}
+\DeclareNameAlias{default}{family-given}
+\DeclareNameWrapperFormat{labelname}{\textcolor{darkblue}{#1}}
+
+\renewbibmacro{in:}{}
+\DeclareFieldFormat[article]{title}{\mkbibquote{#1}\addcomma}
+\DeclareFieldFormat[book]{title}{\mkbibemph{#1}\addcomma}
+\DeclareFieldFormat[bookinbook]{title}{\mkbibemph{#1}\addcomma}
+\DeclareFieldFormat[inbook]{title}{\mkbibquote{#1}\addcomma}
+\DeclareFieldFormat[incollection]{title}{\mkbibquote{#1}\addcomma}
+\DeclareFieldFormat[inproceedings]{title}{\mkbibquote{#1}\addcomma}
+\DeclareFieldFormat[manual]{title}{\mkbibemph{#1}\addcomma}
+\DeclareFieldFormat[misc]{title}{\mkbibemph{#1}\addcomma}
+\DeclareFieldFormat[thesis]{title}{\mkbibemph{#1}\addcomma}
+\DeclareFieldFormat[unpublished]{title}{\mkbibquote{#1}\addcomma}
+\DeclareFieldFormat[patent]{title}{\mkbibemph{#1}\addcomma}
+\DeclareFieldFormat[report]{title}{\mkbibemph{#1}\addcomma}
+\DeclareFieldFormat[online]{title}{\mkbibquote{#1}\addcomma}
+\DeclareFieldFormat[software]{title}{\mkbibemph{#1}\addcomma}
+\DeclareFieldFormat[booklet]{title}{\mkbibemph{#1}\addcomma}
+\DeclareFieldFormat[periodical]{title}{\mkbibemph{#1}\addcomma}
+\DeclareFieldFormat[standard]{title}{\mkbibemph{#1}\addcomma}
+
+\DeclareFieldFormat[article]{journaltitle}{\iffieldundef{shortjournal}{\mkbibemph{#1}\addcomma}{\mkbibemph{\printfield{shortjournal}}\addcomma}}
+\DeclareFieldFormat{volume}{\bibstring{volume}~#1}
+\DeclareFieldFormat{number}{\bibstring{number}~#1}
+
+\DefineBibliographyStrings{english}{
+  volume = {Vol.},
+  number = {No.}
+}
+
+\renewbibmacro*{volume+number+eid}{%
+  \printfield{volume}%
+  \setunit*{\addspace}%
+  \printfield{number}%
+  \setunit{\addcomma\space}%
+  \printfield{eid}}
+
+\renewbibmacro*{journal+issuetitle}{%
+  \usebibmacro{journal}%
+  \setunit*{\addcomma\space}%
+  \usebibmacro{volume+number+eid}%
+  \setunit{\addcomma\space}%
+  \usebibmacro{issue+date}}
+
+\renewbibmacro*{publisher+location+date}{%
+  \printlist{publisher}%
+  \iflistundef{location}
+    {\setunit*{\addcomma\space}}
+    {\setunit*{\addcolon\space}}%
+  \printlist{location}%
+  \setunit*{\addcomma\space}%
+  \usebibmacro{date}}
+
+\renewcommand*{\bibpagespunct}{\addcomma\space}
+
+\DeclareCiteCommand{\cite}[\mkbibparens]
+  {\usebibmacro{prenote}}
+  {\usebibmacro{citeindex}%
+   \usebibmacro{cite}}
+  {\multicitedelim}
+  {\usebibmacro{postnote}}
+
+\renewbibmacro*{cite:labelyear+extrayear}{%
+  \iffieldundef{labelyear}
+    {}
+    {\printtext[bibhyperref]{%
+       \printfield{labelyear}%
+       \printfield{extrayear}}}}
+
+\renewbibmacro*{cite:labeldate+extradate}{%
+  \iffieldundef{labelyear}
+    {}
+    {\printtext[bibhyperref]{%
+       \printfield{labelyear}%
+       \printfield{extradate}}}}
+
+\AtEveryBibitem{
+  \clearfield{month}
+  \clearfield{day}
+  \ifentrytype{book}{
+    \clearlist{location}
+  }{}
+}
+
+\DeclareFieldFormat[article]{volume}{\bibstring{jourvol}\addnbspace #1}
+\DeclareFieldFormat[article]{number}{\bibstring{number}\addnbspace #1}
+\DeclareFieldFormat[article]{volume}{Vol. #1}
+\DeclareFieldFormat[article]{number}{No. #1}
+
+\newcommand{\vadd}[1]{\textcolor{blue}{#1}}
+\newcommand{\vedit}[1]{\textcolor{ForestGreen}{#1}}
+\newcommand{\vdel}[1]{\textcolor{red}{\sout{#1}}}
+\newcommand\YL[1]{\textcolor{blue}{YL: #1}}
+
+\captionsetup{belowskip=5pt,aboveskip=5pt}
+\newcommand\notes[1]{%
+    \captionsetup{
+        belowskip=5pt,
+        aboveskip=5pt,
+        font={footnotesize,stretch=1},
+        justification=justified
+    }%
+    \caption*{\emph{Notes:} #1}
+}
+
+\renewcommand{\thetable}{\Roman{table}}
+\numberwithin{equation}{section}
+
+\makeatletter
+
+\declaretheoremstyle[
+    spaceabove=0.5cm,
+    spacebelow=0.5cm,
+    headfont=\color{darkblue}\normalfont\bfseries,
+    notefont=\color{magenta}\mdseries,
+    notebraces={(}{)},
+    bodyfont=\color{darkblue}\normalfont
+]{thmstyle}
+
+\declaretheoremstyle[
+    spaceabove=0.5cm,
+    spacebelow=0.1cm,
+    headfont=\normalfont\bfseries,
+    notefont=\mdseries,
+    notebraces={(}{)},
+    bodyfont=\normalfont\itshape
+]{thmstyleblk}
+
+\declaretheorem[style=thmstyleblk,name=Theorem,numberwithin=section]{theorem}
+\declaretheorem[style=thmstyleblk,name=Proposition,numberwithin=section]{proposition}
+\declaretheorem[style=thmstyleblk,name=Remark,numberwithin=section]{remark}
+\declaretheorem[style=thmstyleblk,name=Lemma,numberwithin=section]{lemma}
+\declaretheorem[style=thmstyleblk,name=Corollary,numberwithin=section]{corollary}
+\declaretheorem[style=thmstyleblk,name=Definition,numberwithin=section]{definition}
+\declaretheorem[style=thmstyleblk,name=Assumption,numberwithin=section]{assumption}
+\declaretheorem[style=thmstyleblk,name=Definition,numbered=no]{definition*}
+\declaretheorem[style=thmstyleblk,name=Algorithm,numberwithin=section]{algorithm}
+
+\declaretheorem[style=thmstyleblk,sibling=theorem,name=Theorem]{thm}
+\declaretheorem[style=thmstyleblk,sibling=proposition,name=Proposition]{prop}
+\declaretheorem[style=thmstyleblk,sibling=lemma,name=Lemma]{lem}
+\declaretheorem[style=thmstyleblk,sibling=corollary,name=Corollary]{cor}
+\declaretheorem[style=thmstyleblk,sibling=remark,name=Remark]{rem}
+\declaretheorem[style=thmstyleblk,sibling=definition,name=Definition]{defn}
+\declaretheorem[style=thmstyleblk,sibling=assumption,name=Assumption]{asm}
+
+\renewcommand{\qedsymbol}{\rule{1.2ex}{1.2ex}}
+\renewenvironment{proof}[1][\proofname]{\par
+    \pushQED{\qed}%
+    \normalfont \topsep2\p@\@plus6\p@\relax
+    \trivlist
+    \item\relax
+    {\itshape #1\@addpunct{.}}\hspace\labelsep\ignorespaces
+}{%
+    \popQED\endtrivlist\@endpefalse
+}
+
+\makeatother
+
+\let\originaleqref\eqref
+\renewcommand{\eqref}{Equation~\originaleqref}
+\newcommand{\eqreff}{\originaleqref}
+
+\crefformat{section}{#2Section~#1#3}
+\Crefformat{section}{#2Section~#1#3}
+
+\title{\LARGE \textbf{Technological Change, Skill Premia, and Human Capital Accumulation}\thanks{We thank Sewon Hur, Ryan Kim, Yena Park, and Jiheum Yeon, as well as seminar and conference participants at Sogang, SNU, the 2025 BSE Summer Forumn, KDI, and the 2026 NAESM. All errors are our own. We acknowledge financial support from the Yonsei Institute for AI and Social Innovation.}\\[1.0cm]}
+\author{Yang K. Lu\thanks{Corresponding author. Economics Department, Hong Kong University of Science and Technology, Clear Water Bay, Kowloon, Hong Kong. Email: \protect\href{mailto:yanglu@ust.hk}{yanglu@ust.hk}.} \\
+	HKUST \and Eunseong Ma\thanks{School of Economics, Yonsei University, 50 Yonsei-ro, Seodaemun-gu, Seoul 03722, South Korea. Email: \protect\href{mailto:masilver@yonsei.ac.kr}{masilver@yonsei.ac.kr}.} \\
+	Yonsei\\[0.5cm]
+}
+\date{Nov 2026}
+
+\begin{document}
+\maketitle
+
+
+\begin{abstract}
+This paper studies how anticipated technological change affects aggregate outcomes and inequality through skill premia and endogenous human capital accumulation. We develop an incomplete-markets general equilibrium model with three skill sectors in which households jointly choose training, labor supply, and saving under uninsurable income risk. Using digitalization as the benchmark technological change, we find that human capital responses generate \textit{voluntary job polarization}. Relative to an economy with fixed human capital, endogenous adjustment raises long-run output and consumption, dampens employment during the transition, and increases income and consumption inequality. Wealth inequality rises less when human capital can adjust, alongside stronger asset accumulation among middle-sector households. An extension incorporating artificial intelligence (AI) introduces a higher human-capital threshold for high-skill employment. Additional training and saving then become concentrated among high-sector households, leading to a stronger increase in wealth inequality than in the benchmark. These findings show how households' joint skill and asset decisions shape the aggregate and distributional effects of technological change.\\
+\\
+\textbf{Keywords:} Technological Change, Skill Premia, Human Capital, Saving, Inequality, AI
+\end{abstract}
+\linenumbers
+
+\newpage
+
+\section{Introduction}
+\label{sec:introduction}
+
+Technological change alters the returns to skills and households' incentives to acquire them. Its aggregate and distributional consequences depend on the resulting adjustments in human capital investment, labor supply, and saving, alongside direct productivity effects. Recent advances in artificial intelligence (AI) illustrate the importance of these responses: entry-level opportunities are declining, productivity gains depend on worker skill and experience, and firm-level effects vary across occupations and firms \cite{reveliolabs2025,calvino_effects_2025,de_souza_artificial_2025,asam_generative_2025}. Changes in training decisions are also visible, as confidence in traditional higher education weakens and demand for reskilling and generative-AI training grows \cite{hesa2022,pew2024,publicagenda2022,oliwyman2024}. This paper examines how changes in skill premia induce households to adjust their skills, work, and asset accumulation, and how these decisions shape aggregate dynamics and inequality.
+
+We build an incomplete-markets model in the tradition of \citet{aiyagari_uninsured_1994}, extended to incorporate endogenous human capital investment and a three-sector labor market. Households are heterogeneous in assets, human capital, and idiosyncratic labor productivity, and face uninsured income risk. Human capital determines sector access -- low, middle, or high -- with each sector offering a different productivity premium, so that investment grants households the possibility of a discrete wage increase in the future. Workers can accumulate human capital either while employed or out of work. Investment is a discrete choice among three effort levels: none, part-time, and full-time that requires non-employment in the current period. This competition between working and learning is the key mechanism in our model, generating rich interactions among human capital investment, labor supply, and saving decisions. 
+
+We use digitalization as the benchmark case of anticipated technological change, raising productivity in the low and high sectors while leaving the middle unchanged. This specification captures the changes in relative skill returns associated with the spread of digital technologies. We then extend the analysis to AI by introducing a higher human-capital threshold for high-sector entry, consistent with evidence that AI is reducing junior hiring even as demand for experienced workers rises. This extension examines how household adjustment operates when technological change affects both skill returns and access to high-skill employment.
+
+To isolate the core mechanisms, we first study a two-period version of the model, which delivers three analytical results. \emph{First}, uninsured idiosyncratic risk discourages human capital investment and strengthens self-insurance motives: relative to a certainty benchmark, households save more, work more, and invest less in human capital. \emph{Second}, human capital investment has heterogeneous effects on saving. By raising expected future income, investment crowds out saving through a consumption-smoothing channel, but it also raises future income risk, crowding in saving through a precautionary motive. We show that the precautionary motive dominates for high-income households while the consumption-smoothing motive dominates for low-income ones, and that this asymmetry carries over to full-time training when idiosyncratic risk is large enough. \emph{Third}, an anticipated digitalization shock generates endogenous divergence in investment incentives: households below the middle-skill threshold face weaker incentives to invest toward the middle sector, while those near or in the middle face stronger incentives to reach the high sector. Because full-time training directly competes with labor supply, these divergent investment responses translate into opposing labor supply effects even before digitalization occurs -- some households work more while others voluntarily exit employment to retrain. In the AI case, a \emph{churning effect} additionally emerges near the new high-sector cutoff: households sufficiently close invest more aggressively to retain access, while those too far below reduce investment as the goal becomes unattainable, further amplifying the divergence in human capital accumulation and saving behavior.
+
+We then embed these mechanisms in a fully calibrated infinite-horizon general equilibrium model matched to key U.S. moments, including observed inequality measures and sectoral distributions. In the quantitative experiments, technological change is anticipated ten years in advance, so the economy begins reallocating well before the productivity gains are realized and continues adjusting until it converges to a new steady state. 
+
+On the aggregate side, the divergent investment responses identified in the two-period model aggregate into what we call voluntary job polarization. In response to the reduced premium on middle-sector employment, many middle-sector households endogenously exit the labor market to invest in human capital and reposition themselves for the post-digitalization economy, even before digitalization is actually implemented. As a result, the population share of the middle sector declines substantially in the new steady state. Employment falls during the transition and remains below the fixed-human-capital counterfactual in the long run, as retraining continues to absorb time that could otherwise be spent working. Human capital investment also becomes more concentrated among a smaller but more selected group of households, with average human capital among investors rising substantially in the new steady state. Comparing the benchmark economy against a counterfactual in which human capital is held fixed reveals that endogenous adjustment raises long-run output, consumption, and investment by reallocating labor more effectively toward the sectors that benefit most from digitalization. In the AI extension, the churning effect near the new high-sector cutoff generates additional reallocation across sectors, and the gap between the benchmark and fixed-human-capital counterfactual widens further, underscoring that endogenous human capital adjustment becomes even more important when AI reshapes not only sectoral productivity but also the skill requirements for entry into top occupations.
+
+On the distributional side, digitalization raises income and earnings inequality due to polarization, as households moving to the low sector experience earnings losses while those reaching the high sector enjoy gains. Wealth inequality, however, behaves differently. Consistent with the saving mechanism identified in the two-period model, middle-sector households undertaking intensive retraining increase saving through the precautionary motive, strengthening asset accumulation in the middle of the wealth distribution and substantially mitigating the rise in wealth inequality relative to the fixed-human-capital counterfactual. Under AI, the churning effect concentrates additional training among relatively high-income households near the new cutoff. Because these households also save more through the same precautionary mechanism, asset accumulation becomes more top-heavy, pushing wealth inequality above its digitalization level. The comparison with the fixed-human-capital counterfactual confirms that these contrasting distributional outcomes are driven by endogenous human capital responses rather than by the direct productivity effects of technological change alone. 
+
+These findings establish endogenous human capital adjustment as a central channel through which technological change affects aggregate activity and inequality.
+
+\subsection{Related Literature}
+This paper relates to the literature on how technological change, including AI and robotics, drives job polarization and affects the demand and supply of labor. Studies find that rising employment in both high- and low-wage occupations -- at the expense of middle-skill jobs -- characterizes job polarization across the UK, US, and Western Europe \parencites{Goos2007, Autor2013, Goos2014}. Robots and automation have also been shown to reduce employment and wages across US regions \parencite{Acemoglu2020}, with automation-induced job losses and declining labor force participation especially concentrated among vulnerable workers in highly automated sectors \parencites{Lerch2021, Faber2022}. \citet{wang_artificial_2025} model AI as a learning-by-using technology and predicts large productivity gains and employment loss in the long-run. \citet{Suh2023} develops a hierarchical production model in which the distributional effects of automation depend on the complexity of tasks that machines can perform: once technology becomes sufficiently capable, it can amplify top labor incomes and generate “superstar” dynamics. \citet{Korinek2024} model the transition toward AGI as an expanding frontier of automation over tasks ranked by complexity, showing that macro and wage outcomes depend on how far automation progresses and how it interacts with capital accumulation. \citet{acemoglu_automation_2026} show that automation can generate employment and wage polarization in an assignment model where tasks of intermediate complexity are performed by capital. 
+
+Technological disruption also influences human capital accumulation. Faced with employment risks caused by automation, many affected workers invest in further education as a form of self-insurance, rather than relying solely on increases in the college wage premium \parencites{Atkin2016,Beaudry2016}. Consistent with this, \citet{DiGiacomo2023} and \citet{Dauth2021} find that the adoption of industrial robots in the U.S. and Germany, respectively, has led to increased college and university enrollments.
+
+Building on this literature, our paper develops a model that explicitly allows for a trade-off between labor supply and human capital investment. In our framework, job polarization emerges as a voluntary response to anticipated technological change: households in the middle sector may choose to either downskill to the low sector or upskill to the high sector, while an increasing number of middle-sector households opt for full-time training to accelerate their upskilling.
+
+This paper also relates to the literature that studies human capital and physical capital in a unified framework. \citet{chanda_rise_2008} shows that the rise in returns to education reduces household savings. \citet{waldinger_bombs_2016} finds that human capital is much more important than physical capital for innovation in both the short and long-run. \citet{huggett_sources_2011} develops a risky human capital model with incomplete markets to estimate the source of lifetime inequality. \citet{park_constrained_2018} investigates whether capital and human capital are over-accumulated in an incomplete market economy. Our model is most similar to \citet{huggett_sources_2011} in that human capital is risky and there is a trade-off between human capital investment and labor supply. Our analysis examines how changes in skill returns affect households' joint decisions about human capital, labor supply, and saving.
+
+A growing body of literature suggests that AI and automation may contribute to rising inequality across income, consumption, and wealth \citep[e.g.,][]{Sachs2012, berg_should_2018, Prettner2020, hemous_rise_2022}. Our results show that the wealth implications of human capital adjustment depend on the nature of technological change. Under digitalization, these responses amplify income and consumption inequality but mitigate the increase in wealth inequality. Under AI, the higher entry threshold concentrates additional training and saving among high-productivity households, raising wealth inequality relative to the digitalization benchmark.
+
+
+\vspace{1em}
+\noindent
+The remainder of the paper proceeds as follows. Section 2 presents motivating evidence on how technological change affects the skill premium and the skill threshold for high-sector entry. Section 3 introduces the model environment. Section 4 analyzes household decision-making using a two-period version of the model, clarifying the main mechanisms. Section 5 presents the fully specified quantitative model and its calibration to key features of the U.S. economy, including household heterogeneity. Section 6 examines how human capital responses shape aggregate and distributional outcomes in the digitalization benchmark. Section 7 extends the analysis to AI, which also raises the skill requirements for high-sector employment. Section 8 concludes.
+
+\section{Evidence on Technological Change}
+\label{sec:evidence}
+This section reviews how successive waves of technological change have reshaped occupational tasks, relative earnings, and employment. We begin with computerization in the 1980s and 1990s, then discuss digitalization over 2003--2017, which we use as the benchmark case of technological change. We then turn to emerging evidence on AI and its implications for skill returns and entry into high-skill work.
+
+\subsection{Computerization and the Automation of Routine Tasks, 1980--2003}
+\label{sec:computerization_evidence}
+In the 1980s and 1990s, computers substituted for routine clerical and production tasks while complementing nonroutine analytical work \citep{Autor2003}. At the lower end, consumption by high earners raised demand for services that substitute for home production, contributing to employment growth among noncollege workers \citep{Mazzolari2013}. Wage growth also became polarized after the late 1980s. Between 1987 and 2004, the 90--50 log wage gap continued to widen, while the 50--10 gap narrowed by four log points \citep{autor_polarization_2006}. Ranking occupations by their 1980 mean wage, \citet{Autor2013} document U-shaped growth in wages and employment shares over 1980--2005, with the largest wage gains at the top.
+
+\subsection{Digitalization of Information-Processing Tasks, 2003--2017}
+\label{sec:digitalization_evidence}
+Using U.S. local labor market data for 1980--2007, \citet{AutorDornHanson2015} find evidence that the effects of technology shifted in the 2000s from manufacturing production toward information-processing tasks outside manufacturing. Digital tools also became more integral to work across occupations: digitalization scores rose in 517 of 545 U.S. occupations between 2002 and 2016 \citep{Muro2017}. These scores measure computer knowledge and the importance of computer use. \citet{HershbeinKahn2018} find evidence that the Great Recession accelerated the restructuring of routine cognitive jobs: firms in harder-hit metropolitan areas raised advertised skill requirements, with changes persisting through at least 2015 and associated with greater capital investment.
+
+Wage and employment patterns also changed within the period. \citet{Beaudry2016} document a reversal around 2000 in the earlier growth of demand for cognitive tasks. Employment in low-wage occupations continued to grow between 1999 and 2007, but real wages fell at the bottom of the occupational wage distribution \citep{Autor2015}. Lower-tail wage gains came later. Ranking occupations by their 2005 mean wage and holding occupational employment weights fixed at their 2005 levels, \citet{DeyLoewenstein2019} find that real wages in the bottom fifth were still below their 2005 level in 2014 but more than 6\% above it by 2017, compared with about 2.5\% in the middle three-fifths and 5\% in the top fifth. Employment shares rose at both ends and fell in the middle. \citet{CominDanieliMestieri2020} report a similar polarization in shares of total hours worked over 2000--2016, although the rise in low-skill wages relative to middle-skill wages was small. The timing of the lower-tail wage recovery is consistent with low-wage workers benefiting disproportionately as labor markets tightened \citep{AeppliWilmers2022}.
+
+Digitalization over 2003--2017 provides the benchmark for studying how households adjust to technological change. This period captures the spread of software through information-processing occupations that would later be exposed to AI. Early AI effects were already visible in the hiring decisions of individual U.S. establishments during 2010--2018, although \citet{AcemogluAutorHazellRestrepo2022} find no detectable relationship between AI exposure and employment or wage growth at the occupation or industry level. Customer support illustrates the continuity across these technologies: the digitalization score of customer service representatives rose from 25 in 2002 to 61 in 2016 \citep{Muro2017}, and AI assistance has subsequently raised agents' productivity, particularly among less experienced workers \citep{BrynjolfssonLiRaymond2025}.
+
+\subsection{Artificial intelligence}
+\label{sec:ai_evidence}
+AI extends automation to tasks whose rules are difficult to specify in advance, because it can learn from examples, expanding its potential reach into skilled work \citep{Autor2015,Webb2020}. Emerging evidence suggests that its effects vary across the skill distribution. Productivity gains depend on both task complexity and worker expertise. The experiments surveyed by \citet{calvino_effects_2025} show that AI can narrow productivity gaps on simpler tasks, but that workers with greater digital proficiency or task-specific experience gain more on complex tasks. Related firm-level evidence points in the same direction. \citet{aghion2019} find a wage premium for low-skilled workers employed by more innovative firms. \citet{de_souza_artificial_2025} shows that AI adoption in Brazilian firms raises employment among low-skilled production workers while reducing employment and wages in middle-wage office occupations; office employment losses are particularly pronounced among young workers performing data-processing tasks. At the top of the skill distribution, \citet{asam_generative_2025} find that GitHub Copilot allows software startups to raise initial funding 19\% faster with 20\% fewer developers, with larger gains among startups led by more experienced founders. Together, these findings suggest that AI can raise productivity at both ends of the skill distribution relative to the middle, while the gains at the top depend increasingly on expertise.
+
+AI may also raise the skill threshold for entry into high-skill work. \citet{bloomberg2025} reports declining demand for junior hires in many college-level occupations even as demand for experienced workers rises. Consistent with this pattern, \citet{reveliolabs2025} reports that U.S. entry-level job postings fell by about 35\% after January 2023, with larger declines in occupations more exposed to AI. Using job postings from 39 countries, \citet{klein_teeselink_ai_2026} similarly find that AI exposure reduces hiring and that occupations in which AI automates low-expertise tasks advertise higher salaries, indicating higher expertise requirements.
+
+\section{Model Environment }
+\label{sec:model}
+Time is discrete and infinite. 
+There is a continuum of households. Each household is endowed with one unit of time and faces an idiosyncratic labor productivity shock, $z$, and an idiosyncratic learning-ability shock, $y$. The labor productivity shock follows an AR(1) process in logs:
+\begin{equation}
+    \label{eq:z}
+\ln z'=\rho_z\ln z + \varepsilon_z, \varepsilon_z \overset{\mathrm{iid}}{\sim} N(0,\sigma_z^2)
+\end{equation}
+The learning-ability shock follows an AR(1) process in logs:
+\begin{equation}
+    \label{eq:y}
+\ln y'=\rho_y\ln y + \varepsilon_y, \varepsilon_y \overset{\mathrm{iid}}{\sim} N(0,\sigma_y^2)
+\end{equation}
+Households observe $(z_t,y_t)$ at the beginning of each period before making decisions.
+The asset market is incomplete following \citet{aiyagari_uninsured_1994}, and the physical capital, $a$, is the only asset available to households to insure against idiosyncratic risks. Households can also invest in human capital, $h$, which allows them to work in sectors with different human capital requirements.
+
+\subsection{Production Technology}
+The production technology in the economy is a constant-returns-to-scale Cobb-Douglas production function:
+\begin{equation}
+    F(K,L)=K^{\alpha} L^{1-\alpha}
+\end{equation}
+$K$ represents the total physical capital accumulated by households, while $L$ denotes the total effective labor supplied by households, aggregated across three sectors: low, middle, and high. The parameter $\alpha$ is the capital income share. Given the real wage rate per effective labor, $w$, and the real interest rate, $r$, the representative firm chooses labor and capital to maximize current profits. Capital depreciates at rate $\delta_k$.
+
+These sectors differ in their technologies for converting labor into effective labor units and in the levels of human capital required for employment. 
+The middle sector employs households with human capital above $h_M$ and converts one unit of labor to one effective labor unit. The high sector, requiring human capital above $h_H$, converts one unit of labor to $1+\lambda$ effective units, while the low sector, with no human capital requirement, converts one unit into $1-\lambda$ effective units. This implies a sectoral labor productivity $x(h)$ that is a step function in human capital:
+\begin{equation}
+    \label{eq:x}
+x(h)=\left \{ 
+\begin{array}{cl}
+1-\lambda  & \text{low sector if }h<h_{M} \\ 
+1 & \text{middle sector if }h_{M} \leq h<h_{H} \\ 
+1+\lambda  & \text{high sector if }h \geq h_{H}%
+\end{array}%
+\right. 
+\end{equation}
+A household $i$ who chooses to work $n_i$ hours contributes $z_ix(h_i)n_i$ units of effective labor, where $z_i$ is his idiosyncratic productivity. The aggregate labor is
+\begin{equation}
+    L=\int z_ix(h_i)n_idi,
+\end{equation}
+assuming perfect substitutability of effective labor across the three sectors.
+
+\subsection{Household's Problem}
+Households derive utility from consumption, incur disutility from labor and effort of human capital investment. 
+A household maximizes the expected lifetime utility by optimally choosing consumption, saving, labor supply and human capital investment each period, based on his idiosyncratic shocks $(z_t,y_t)$:
+\begin{equation}
+\max_{\left \{ c_t,a_{t+1},n_t,e_t\right \}_{t=0}^{\infty }}E_0\left[
+\sum\limits_{t=0}^{\infty }\beta^t( \ln c_t-\chi_n n_t-\chi_e e_t ) \right] 
+\end{equation}
+where $c_t$ represents consumption, $a_{t+1}$ represents saving, $n_t$ is labor supply, and $e_t$ is the effort of human capital investment. Following \citet{Chang2006}, we assume that labor supply is indivisible, so that each household chooses either not to work or to work a fixed number of hours, $\bar{n}$.
+
+If a household decides to work in period $t$, he will be employed into the appropriate sector according to his human capital $h_t$ and receive labor income $w_tz_tx(h_t)\bar{n}$. The household's budget constraint is
+\begin{align}
+    c_t+a_{t+1}&=w_tz_tx(h_t)n_t+(1+r_t)a_t \\
+    c_t& \geq 0 \text{ and } a_{t+1} \geq 0
+\end{align}
+We prohibit households from borrowing $a_{t+1} \geq 0$ to simplify analysis.
+
+Human capital investment can take three levels of effort: $\{0,e_L,e_H\}$. A non-working household is free to choose any of the three effort levels but a working household cannot devote the highest level of effort $e_H$, reflecting a trade-off between working and human capital investment. Hence:
+\begin{equation}
+n_t \in \{0,\bar{n}\}, \qquad e_t \in \left\{0, e_L, \left(1-\frac{n_t}{\bar{n}}\right)e_H\right\}.
+\end{equation}
+Here, $n_t/\bar{n}$ is the employment indicator, so the highest effort level is available only to non-employed households.
+Its contribution to next-period human capital is subject to the learning-ability shock:
+\begin{equation}
+h_{t+1}=y_te_t + (1-\delta)h_t
+\end{equation}
+where $\delta$ is human capital's depreciation rate. We interpret $y_t e_t$ as effective human-capital investment, with $y_t$ capturing a learning-ability shock.\footnote{The learning ability shock $y_t$ is likely to be correlated with the labor productivity shock $z_t$ in reality. In our quantitative analysis, we assume they are perfectly correlated to reduce the dimensionality of the state space. For readers interested in the two-period model under this perfect-correlation assumption, Appendix~\ref{appendix:decision_rule_diagram} displays the corresponding decision rule diagram.}
+
+
+\subsection{Technological Change}
+Section~\ref{sec:evidence} documents two ways in which technological change affects the labor market: it changes skill premia across sectors and may raise the effective skill threshold for high-sector entry. We first introduce digitalization as the benchmark anticipated technological change, operating through skill premia. We then extend the framework to AI by allowing the threshold for high-sector employment to rise as well.
+
+\subsubsection{Digitalization: effects on the skill premium}
+Suppose digitalization is expected to raise earnings in the low and high sectors relative to the middle sector in a future period. For high-skill workers, this gain arises from direct productivity complementarity; for low-skill service workers, it arises indirectly through higher demand. We represent both channels in reduced form as changes in sectoral productivity through the parameter $\gamma\in(0,1)$:
+\begin{equation}
+\label{eq:xDigitalization}
+x(h')=\left \{ 
+\begin{array}{cl}
+1-\lambda + \gamma \lambda & \text{low sector if }h'<h_{M} \\ 
+1 & \text{middle sector if }h_{M} \leq h'<h_{H} \\ 
+1+\lambda + \gamma \lambda & \text{high sector if }h'\geq h_{H}%
+\end{array}%
+\right. 
+\end{equation}
+where $h'$ denotes human capital in the future period. Digitalization raises average labor productivity, narrows the middle-sector earnings premium over the low sector, and increases the high-sector earnings premium over the middle sector.
+
+
+\subsubsection{AI: effects on the skill premium and high-sector entry}
+AI produces the same changes in sectoral skill premia as digitalization and additionally raises the threshold for high-sector employment from $h_H$ to $h_H'$ in a future period. Future sectoral productivity is thus given by:
+\begin{equation}
+    \label{eq:xAI_expand}
+x^{AI}(h')=\left\{ 
+\begin{array}{cl}
+1-\lambda + \gamma \lambda & \text{low sector if }h'<h_{M} \\ 
+1 & \text{middle sector if }h_{M} \leq h'<h_{H}' \\ 
+1+\lambda + \gamma \lambda & \text{high sector if }h' \geq h_{H}'%
+\end{array}%
+\right. 
+\end{equation}
+This specification therefore combines the skill-premium effect with a higher entry threshold. As a result, some households whose human capital falls between the old and new thresholds, that is, $h_H < h' < h_H'$, will be reclassified from high-sector to middle-sector employment. 
+
+
+\section{Household Decisions in a Two-Period Model}
+In this section, we solve the household's problem with two periods to gain intuition. In this analysis, we assume that $\bar{n}=1$ for simplicity.
+
+
+\paragraph{Period-2 decisions}\label{sec:period2}
+Households do not invest in human capital or physical capital in the last period. The only relevant decision is whether to work. 
+
+The household works $n=1$ if and only if $z\geq\overline{z}(h,a)$, with $\overline{z}(h,a) $ defined as 
+\begin{equation}
+    \ln(w\overline{z}(h,a)x(h)+(1+r)a)-\chi_n = \ln((1+r)a)
+\end{equation}
+The household faces a trade-off between earning labor income and incurring the disutility of working. 
+Given the sector-specific productivity $x(h)$ specified in (\ref{eq:x}), the threshold for idiosyncratic productivity, $\overline{z}(h,a)$, takes on three possible values:
+\begin{align}
+    \label{eq:z-period2}
+\overline{z}(h,a)&=\left \{ 
+\begin{array}{cl}
+\overline{z}(a)\frac{1}{1-\lambda}  & \text{if }h<h_{M} \\ 
+\overline{z}(a) & \text{if }h_{M} \leq h<h_{H} \\ 
+\overline{z}(a)\frac{1}{1+\lambda}   & \text{if }h \geq h_{H}%
+\end{array}%
+\right. \\
+\text{where }\overline{z}(a)&:=\frac{(\exp(\chi_n)-1)(1+r)a}{w}
+\end{align}
+Households with higher human capital are more likely to work, whereas households with higher physical capital is less likely to work. 
+
+\paragraph{Period-1 decisions}\label{sec:period1}
+In addition to labor supply, period-1 decisions include saving and human capital investment, both of which are forward-looking and affected by the idiosyncratic risk associated with the productivity shock $z'$. 
+Our model also features a trade-off between human capital investment and labor supply as a working household cannot devote the highest level of effort $e_H$ in human capital investment. Therefore, human capital investment grants households the possibility of a discrete wage hike in the future but may entail a wage loss in the current period. 
+
+To see the implication of this trade-off and how it interacts with uninsured idiosyncratic risk, we proceed in two steps. We first derive the period-1 decisions without uncertainty by assuming that $z'$ is known to the household at period 1 and $z'$ is such that the household will work in period 2. We then reintroduce uncertainty in $z'$ and compare the decision rules with the case without uncertainty.
+
+
+\subsection{Period-1 Labor Supply and Human Capital Investment} 
+\subsubsection{Consumption and saving without uncertainty}
+
+The additive separability of the household's utility implies that labor supply $n$ and human capital investment $e$ enter in consumption and saving choices only via the intertemporal budget constraint:
+\begin{align*}
+    c + \frac{c'}{1+r'}&=(1+r)a+wzx(h)n+\frac{w'z'x(h')}{1+r'} \\
+    \text{with } h'&=ye+ (1-\delta)h.
+\end{align*}
+The log utility in consumption implies the optimality condition:
+\begin{equation}\label{eq:c'}
+     c'=\beta(1+r')c.
+\end{equation}
+Combining it with the budget constraint, we obtain the optimal consumption as a function of labor supply $n$ and human capital investment $e$:
+\begin{equation}\label{eq:c}
+    c(n,e)=\frac{1}{1+\beta}\left[(1+r)a+wzx(h)n+\frac{w'z'x\left(h'=ye+ (1-\delta)h\right)}{1+r'} \right].
+\end{equation}
+
+\subsubsection{Labor supply and human capital investment}\label{sec:n_and_e}
+
+The optimal consumption rules in (\ref{eq:c}) and (\ref{eq:c'}) allow us to express the household’s problem as the maximization of an objective function in labor supply $n$ and human capital investment $e$:\footnote{This follows since $c' = \beta(1+r')c$, so $\ln c' = \ln\beta + \ln(1+r') + \ln c$.} 
+\begin{equation}
+   \max_{n,e} (1+\beta)\ln c(n,e) - \chi_n n - \chi_e e
+\end{equation}
+This maximization depends critically on the household's current human capital and achievable next-period human capital. Accordingly, we partition households into three ranges of $h$: $[0,h_M(1-\delta)^{-1})$, $[h_M(1-\delta)^{-1},h_H(1-\delta)^{-1})$, and $[h_H(1-\delta)^{-1},h_{\max}]$. 
+
+\bigskip
+\noindent
+We now derive the decision rules for households $h\in[0,h_M(1-\delta)^{-1})$ in detail, as the decision rules for the other two ranges are similar.
+Conditional on a given learning ability $y$, we define two cutoffs in human capital:
+\begin{equation}\label{eq:hm}
+    \underline{h}_M(y):=\frac{h_M-ye_H}{1-\delta}, \quad\overline{h}_M(y):=\frac{h_M-ye_L}{1-\delta} 
+\end{equation}
+These cutoffs divide households into three groups based on their ability to be employed in the middle sector in the next period. 
+\textbf{Non-learners} are households with $h < \underline{h}_M(y)$. They cannot achieve $h' > h_M$ with either $e_L$ or $e_H$ level of human capital investment today. \textbf{Full-time learners} are households with $h \in (\underline{h}_M(y), \overline{h}_M(y))$. These households can reach $h' > h_M$ in the next period only by investing $e = e_H$ today. \textbf{Part-time learners} are households with $h > \overline{h}_M(y)$. They can achieve $h' > h_M$ in the next period if they invest $e = e_L$ today. 
+
+
+Conditional on $y$ and learner type, the optimal choices of labor supply and human capital investment are characterized by cutoffs in $z$. The cutoff formulas vary with households' current sectoral productivity, i.e, if $h<h_M$ or not. 
+
+
+\paragraph{Non-learners} will not invest in human capital, $e=0$, and their future sectoral productivity will be $x(h')=1-\lambda$. Non-learners work $n=1$ if and only if:
+\begin{equation}
+    z\geq\overline{z}^L_{non}(a,h)=\frac{(\exp(\frac{\chi_n}{1+\beta})-1)\left[(1+r)a+\frac{w'z'(1-\lambda)}{1+r'}\right]}{w\left(1-\mathbbm{1}_{h < h_M}\lambda\right)}  \label{eq:z-non}
+\end{equation}
+
+\paragraph{Full-time learners} choose between $e=0$ and $e=e_H$, since $e=e_L$ incurs a cost without any future benefit. Full-time learners must trade off between working and human capital investment: choosing $e=e_H$ requires not working today ($n=0$), while opting to work means forgoing investment in human capital ($n=1, e=0$).\footnote{The choice between $(n=0,e=e_H)$ and $(n=0,e=0)$ does not depend on $z$. For $e_H$ to be relevant, $\lambda$ must be large enough so that $(n=0,e=e_H)$ is preferred to $(n=0,e=0)$. See Appendix~\ref{app:cutoff_ranking} for details on the lower bound for $\lambda$.}
+
+Full-time learners prefer $(n=1,e=0)$ to $(n=0,e=e_H)$ if and only if:
+\begin{align} 
+    z \geq \overline{z}^L_{full}(a,h)=\frac{(\exp(\frac{\chi_n-\chi_e e_H}{1+\beta})-1)[(1+r)a+\frac{w'z'}{1+r'}]+\lambda\frac{w'z'}{1+r'}}{w\left(1-\mathbbm{1}_{h < h_M}\lambda\right)} \label{eq:z-slow}
+\end{align}
+
+\paragraph{Part-time learners} do not exert high effort $e_H$ in human capital investment. They choose among three options: $(n=1,e=0)$, $(n=1,e=e_L)$, and $(n=0,e=e_L)$,\footnote{Similar to the case of full-time learners, the choice between $(n=0,e=e_L)$ and $(n=0,e=0)$ does not depend on $z$. Moreover, since our model is set up so that $(n=0,e=e_H)$ dominates $(n=0,e=0)$, it implies that $(n=0,e=e_L)$ dominates $(n=0,e=0)$.} with the decision rule as follows:
+\begin{equation}
+n(z,h,a),e(z,h,a) =\left \{ 
+\begin{array}{cl}
+n=1,e=0  & \text{ if } z \geq \overline{z}^L_{part}(a,h) \\
+n=1,e=e_L & \text{ if } \underline{z}^L_{part}(a,h) \leq z<\overline{z}^L_{part}(a,h) \\
+n=0,e=e_L & \text{ if } z<\underline{z}^L_{part}(a,h)
+\end{array}%
+\right.
+\end{equation}
+where 
+\begin{align}
+\overline{z}^L_{part}(a,h)=\frac{\left\{\exp(\frac{\chi_e e_L}{1+\beta})\lambda\left[\exp(\frac{\chi_e e_L}{1+\beta})-1\right]^{-1}-1\right\}\frac{w'z'}{1+r'}-(1+r)a}{w\left(1-\mathbbm{1}_{h < h_M}\lambda\right)}  \label{eq:z-fast-upper}
+\end{align}
+\begin{align}
+\underline{z}^L_{part}(a,h)=\frac{(\exp(\frac{\chi_n}{1+\beta})-1)[(1+r)a+\frac{w'z'}{1+r'}]}{w\left(1-\mathbbm{1}_{h < h_M}\lambda\right)} \label{eq:z-fast-lower}
+\end{align}
+We set up our model so that $\overline{z}^L_{part}(a,h)>\underline{z}^L_{part}(a,h)$.\footnote{Appendix~\ref{app:cutoff_ranking} provides the parameter restrictions such that the condition for $(n=0,e=e_H)$ to dominate $(n=0,e=0)$ is sufficient for $\overline{z}^L_{part}(a,h)>\underline{z}^L_{part}(a,h)$.} 
+
+\begin{figure}
+    \centering
+    
+\input{figure_204040calib/Figure1}
+\caption{Decision Rule Diagram for $0 \leq h<h_M(1-\delta)^{-1}$}
+\begin{flushleft}
+\footnotesize{Note: Conditional on a given learning ability $y$, the figure illustrates the decision rule $(n,e)$ as a function of states $(z,h,a)$ for households with $0 \leq h<h_M\frac{1}{1-\delta}$. The human capital $h$ changes along the horizontal axis and the labor productivity shock $z$ changes along the vertical axis. The two vertical lines $\underline{h}_M(y)$ and $\overline{h}_M(y)$ defined in (\ref{eq:hm}) separate the state space into non-learners, full-time learners, and part-time learners. Within each learner type, labor supply and investment choices vary with $z$.} 
+\end{flushleft}
+    
+\label{fig:rule-diagram}
+\end{figure}
+
+
+\paragraph{Decision rule diagram:} Figure \ref{fig:rule-diagram} illustrates how the decision rules of labor supply $n$ and human capital investment $e$ vary with $(z,h,a)$ for households with $h<h_M\frac{1}{1-\delta}$ conditional on a given $y$. The human capital $h$ changes along the horizontal axis and the labor productivity shock $z$ changes along the vertical axis. The two vertical lines $\underline{h}_M(y)$ and $\overline{h}_M(y)$ defined in (\ref{eq:hm}) separate the state space into non-learners (unshaded area), full-time learners (lightly shaded area), and part-time learners (darkly shaded area). Within each learner type, labor supply and investment choices vary with $z$ and the dashed horizontal lines represents the cutoffs in $z$.
+
+
+
+\bigskip
+\noindent
+Households with $h_M\frac{1}{1-\delta} \leq h<h_H\frac{1}{1-\delta}$ have a decision rule analogous to those with $h<h_M\frac{1}{1-\delta}$. Conditional on $y$, the cutoffs for learner type change to:
+\begin{equation}\label{eq:hh}
+    \underline{h}_H(y):=\frac{h_H-ye_H}{1-\delta}; \qquad \overline{h}_H(y):=\frac{h_H-ye_L}{1-\delta} 
+\end{equation}
+The four cutoffs in $z$ that partition the decision regions change to $\overline{z}^M_{non}(a,h)$, $\overline{z}^M_{full}(a,h)$, $\underline{z}^M_{part}(a,h)$, and $\overline{z}^M_{part}(a,h)$ (see Appendix~\ref{app:cutoff_formulae} for the explicit formulae).
+
+\bigskip
+\noindent
+Households with $h \geq h_H\frac{1}{1-\delta}$ are always non-learners, since their human capital guarantees high-sector employment next period without further investment. For them, only the cutoff $\overline{z}^H_{non}(a)$ matters.
+
+
+
+
+
+
+
+\subsection{The Effects of Uninsured Idiosyncratic Risk}
+We now reintroduce the idiosyncratic risk to households in period 1 by assuming that $z'$ follows a log-normal distribution with mean $\overline{z}'$ and variance $\sigma^2_z$. 
+
+Our previous analysis without uncertainty is a special case with $\sigma^2_z=0$. The effects of uninsured idiosyncratic risk can be thought as how households' decisions change when the distribution of $z'$ undergoes a mean-preserving spread in the sense of second-order stochastic dominance.
+
+From a consumption-saving perspective, the uncertain $z'$ is associated with future labor income risk. It is well understood in the literature that idiosyncratic future income risk raises the expected marginal utility of future consumption for households with log utility and makes them save more. In our model, households can also supply more labor to mitigate the effect of idiosyncratic income risk on the marginal utility of consumption. 
+
+From the perspective of human capital investment, the uncertain $z'$ is associated with risk in the return to human capital. Conditional on working, households' income increases with $z'$: $c'=(1+r')a'+w'x(h')z'$. $\ln(c')$ is increasing and concave in $z'$, and a higher $x(h')$ increases the concavity.\footnote{The marginal effect of $z'$ on $\ln(c')$ is 
+\begin{equation*}
+    \frac{\partial\ln(c')}{\partial z'}=\frac{w'x(h')}{(1+r')a'+w'x(h')z'} > 0
+\end{equation*}
+The second derivative is 
+\begin{equation*}
+    \frac{\partial^2\ln(c')}{(\partial z')^2}=-\left[\frac{w'x(h')}{(1+r')a'+w'x(h')z'}\right]^2 <0
+\end{equation*}
+and is more negative if $x(h')$ is higher.} Consider two levels of $h'$, $\overline{h'}>\underline{h'}$, a mean-preserving spread of $z'$ distribution reduces the expected utility at both levels of $h'$ but the reduction is larger for the higher level $\overline{h'}$. Hence, the expected utility gain of moving from $\underline{h'}$ to $\overline{h'}$ is smaller due to the idiosyncratic risk. Human capital investment is discouraged.
+
+Taking into account endogenous labor supply reinforces the discouragement of human capital investment by the idiosyncratic risk. Recall from Section \ref{sec:n_and_e} that households with $z'$ lower than a cutoff do not work. The endogenous labor supply therefore provides insurance against the lower tail risk of the idiosyncratic $z'$. Moreover, the cutoff in $z'$ is lower for those with higher human capital $h'$. This makes households with higher $h'$ more exposed to the lower tail risk than those with lower $h'$, further reducing the gain of human capital investment.
+
+
+\begin{proposition}
+    The uninsured idiosyncratic risk in $z'$ makes households in period 1 save more, work more and invest less in human capital.
+\end{proposition}
+
+
+\subsection{Period-1 Saving and Human Capital Investment}\label{sec:saving}
+In this section, we study the impact of endogenous human capital investment on households’ saving decisions. Specifically, we compare optimal saving behavior in two scenarios: one in which households can choose to invest in human capital, and an alternative scenario in which human capital is exogenously fixed. To facilitate the comparison, we assume in this section that there is no human capital depreciation.\footnote{If depreciation is allowed, the analysis proceeds similarly but involves more comparison paris.}
+
+When the optimal choice of human capital investment is zero, optimal saving is identical in both scenarios. When the optimal human capital investment is either $e_L$ or $e_H$, we compare the household's optimal saving to the case where human capital investment is exogenously fixed at zero, i.e., $(n=1, e=0)$.\footnote{Why not compare to $(n=0,e=0)$? Such a comparison is not meaningful when considering $(n=1, e=e_L)$ because the two scenarios involve different state spaces. To see it, suppose conditions are 
+such that $(n=1,e=e_L)$ is optimal. If we were to fix $e=0$ 
+exogenously, the household’s lifetime income would fall, 
+and as a result the household would have a greater 
+incentive to work. Thus, it is not possible for the 
+household to deviate from choosing $n=1$ when human capital 
+is held fixed at $e=0$. The comparison between $(n=0,e=0)$ 
+and $(n=0,e=e_L \text{ or } e_H)$ is similar to the 
+comparison between $(n=1,e=0)$ to $(n=1,e=e_L)$, since human capital investment does not affect period-1 labor income in either case.}
+
+To make the human capital relevant, we assume that $n'=1$ in period 2. The additive separability of work and human capital investment effort from consumption allows us to consider the optimal saving conditional on a given choice of labor supply and human capital investment. 
+
+In particular, the household maximizes expected lifetime utility:   
+\begin{equation}\label{eq:savingprob}
+\max_{a'} : \ln(c) + \beta \mathbb{E}_{z'}[\ln(c')],
+\end{equation}
+subject to the budget constraints
+\begin{align}
+c + a' &= (1+r)a + n(wzx(h)) , \\
+c' &= (1+r')a' + w'z'x(h'), \\
+\text{with } h' &= ye + (1-\delta)h, e \in \left\{0, e_L, \left(1-\frac{n}{\bar{n}}\right)e_H\right\}
+\end{align}
+
+\subsubsection{Effect of part-time training on saving}\label{sec:part-time-saving}
+We now compare the optimal saving between $(n=1,e=e_L)$ and $(n=1,e=0)$, where $e_L$ allows households to move to a higher sector in period 2 with higher sectoral productivity $x(h')$. 
+
+To simplify the notation while maintaining the key economic forces, we normalize $(1+r)=(1+r')= 1$, $w=w'= 1$, the period-1 productivity shock $z=1$, the period-1 learning-ability shock $y=1$, and the period-2 productivity shock $z'$ to $\ln z' \sim \mathcal{N}(0,\sigma_z^2)$. The budget constraints become:
+\begin{equation}
+c + a' = a + x , \quad c' = a' + txz'
+\end{equation}
+where $x$ is the household's period-1 labor income that reflects both productivity and skill. $t\geq 1$ represents the effect of human capital investment on period-2 income: $t>1$ if $e=e_L$; $t=1$ if $e=0$.
+
+The optimal saving is determined by the FOC:
+\begin{equation}
+\frac{1}{a+x-a'} = \beta\mathbb{E}_{z'}\big(\frac{1}{a'+txz'}\big)
+\end{equation}
+Denoting the mean and variance of $z'$ as $\mu$ and $\Sigma$, respectively:
+\begin{equation}
+    \mu \equiv \mathbb{E}[z'] = e^{\sigma_z^2/2}, \quad \Sigma \equiv\operatorname{Var}(z') = e^{\sigma_z^2}(e^{\sigma_z^2}-1).
+\end{equation}
+The second-order approximate solution to the FOC is:
+\begin{equation}
+a'^*(x,a;t) = \underbrace{\frac{\beta(a+x) - tx\mu}{1+\beta}}_{\text{CE}} + \underbrace{\frac{t^2x^2\Sigma}{\beta(a+x + tx\mu)}}_{\text{Precautionary}}
+\end{equation}
+The first term is the \textit{certainty-equivalent} saving, which reflects the consumption smoothing motive, increasing in the period-1 resources $a+x$ and decreasing in the period-2 expected labor income $tx\mu$. The second term is the \textit{precautionary} saving, which is increasing in the variance of period-2 labor income $t^2x^2\Sigma$ and decreasing in the expected total resources $a+x+tx\mu$.
+
+The effect of part-time training on saving can be decomposed into two components:
+\begin{equation}
+    \frac{\partial a'^\star}{\partial t}(x,a;t)
+    = -\frac{x\mu}{1+\beta}+\frac{x^2 \Sigma}{\beta}\frac{t\,[2(a+x) + t x \mu]}{(a+x + t x \mu)^2}.
+    \label{eq:dadt_partial}
+\end{equation}
+The first term being negative captures the \textit{crowd-out} effect on saving via consumption-smoothing motive as part-time training increases the expected period-2 labor income $tx\mu$. The second positive term captures the \textit{crowd-in} effect via precautionary saving motive as part-time training exposes households to larger future income risk.
+
+To capture the overall impact of part-time training on saving, we define:
+\begin{equation} \label{eq:dadt_integral}
+    \Delta(x,a;t) = a'^\star(x,a;t) - a'^\star(x,a;1) = \int_1^t \frac{\partial a'^\star}{\partial u}(x,a;u) du,
+\end{equation}
+where $a'^\star(x,a;t)$ is the optimal saving when households undertake part-time training, and $a'^\star(x,a;1)$ is the optimal saving when human capital is kept exogenously fixed. 
+
+Whether part-time training increases or decreases saving ultimately depends on the balance between the crowd-out effect (via higher expected future income) and the precautionary crowd-in effect (via heightened future income risk). The next proposition demonstrates that these effects can dominate differently depending on period-1 income $x$, so that the overall impact of part-time training on saving can differ between low- and high-income households.
+
+
+
+\begin{proposition}\label{prop:dadt}
+    If the idiosyncratic risk is large enough, i.e., $\frac{\Sigma}{\mu}>\sigma^*(t)$, part-time training crowds out saving for low-income households and crowds in saving for high-income households: 
+    for $x<x^\ast(a,t)$, $e=e_L$ lowers saving $\Delta(x,a;t>1)<0$; for $x>x^\ast(a,t)$, $e=e_L$ raises saving $\Delta(x,a;t>1)>0$.
+\end{proposition}
+\begin{proof}
+    See Appendix~\ref{appsec: proofs}.
+\end{proof}
+
+
+
+\subsubsection{Effect of full-time training on saving}
+We next compare the optimal saving between $(n=0,e=e_L \text{ or } e_H)$ and $(n=1,e=0)$. Note that  full-time training requires the households to give up their labor income in period 1, which is not the case for part-time training. Following the same normalization and notation as in the previous subsection, we can write the budget constraints with full-time training and without training as:
+\begin{align}
+e=e_H: \quad c + a' &= a, \quad c' = a' + txz'\\
+e=0: \quad c + a' &= a + x, \quad c' = a' + xz'
+\end{align}
+where $t>1$ captures the effect of full-time training on period-2 income. 
+
+The second-order approximation to the optimal saving problem yields:
+\begin{align}
+    e = e_H: \quad a'^*_{e_H}(x,a;t) &= \underbrace{\frac{\beta a - t x \mu}{1+\beta}}_{\text{CE}} + \underbrace{\frac{t^2 x^2 \Sigma}{\beta(a + t x \mu)}}_{\text{Precautionary}} \\
+    e = 0: \quad a'^*(x,a;1) &= \underbrace{\frac{\beta(a + x) - x \mu}{1+\beta}}_{\text{CE}} + \underbrace{\frac{x^2 \Sigma}{\beta(a + x + x \mu)}}_{\text{Precautionary}}
+\end{align} 
+The overall effect of full-time training on saving can be expressed as:
+\begin{align}
+    \Delta_{\text{full-time}}(x,a;t) &= a'^*_{e_H}(x,a;t) - a'^*(x,a;1) \notag \\
+    &= \Delta(x,a;t) + \Delta_H(x,a;t) \\
+    \text{where } \Delta_H(x,a;t) &\equiv x \Bigg[ -\frac{\beta}{1+\beta} + \frac{\Sigma}{\beta} \frac{t^2 x^2}{(a + x + t x \mu)(a + t x \mu)} \Bigg] \label{eq:dadt_fulltime}
+\end{align}
+Here, $\Delta_H(x,a;t)$ captures the additional impact of full-time training on saving, over and above that of part-time training. The first term reflects a further reduction in saving due to the need to forgo period-1 labor income. The second term shows an increase in precautionary saving, as reduced current resources limit households’ ability to self-insure against idiosyncratic risk in period 2.
+
+The following lemma establishes some properties of $\Delta_H(x,a;t)$:
+\begin{lemma}\label{lem:fulltime}
+    If $\frac{\Sigma}{\mu}<\hat{\sigma}(t)$, $\Delta_H(x,a;t)<0$ and decreases in $x$. If $\frac{\Sigma}{\mu}>\overline{\sigma}(t)$, $\Delta_H(x,a;t)>0$ if and only if $x>\hat{x}(a,t)$; moreover, for $x>\hat{x}(a,t)$, $\Delta_H(x,a;t)$ increases in $x$.
+\end{lemma}
+\begin{proof}
+    See Appendix~\ref{appsec: proofs}.
+\end{proof}
+
+\noindent Taken together, Proposition \ref{prop:dadt} and Lemma \ref{lem:fulltime} imply that, when the idiosyncratic risk is large enough, full-time training \textit{crowds out} saving for low-income households, but \textit{crowds in} saving for high-income households.
+\begin{proposition}\label{prop:fulltime}
+If the idiosyncratic risk is large enough, i.e., $\frac{\Sigma}{\mu}>\max\{\sigma^*(t),\hat{\sigma}(t)\}$, full-time training crowds out saving for low-income households and crowds in saving for high-income households: 
+    for $x<\min\{x^*(a,t),\hat{x}(a,t)\}$, $e=e_H$ lowers saving $\Delta_{\text{full-time}}(x,a;t>1)<0$; for $x>\max\{x^*(a,t),\hat{x}(a,t)\}$, $e=e_H$ raises saving $\Delta_{\text{full-time}}(x,a;t>1)>0$.
+\end{proposition}
+
+\subsection{The Effects of Anticipated Period-2 Technological Change}
+We study how households adjust their period-1 decisions when technological change is anticipated to occur in period 2. As in Section~3.3, we first consider the benchmark digitalization shock, which changes sectoral skill premia, and then AI, which combines the skill-premium effect with a higher threshold for high-sector entry.
+
+\subsubsection{Digitalization: effects of the skill-premium change}
+As specified in \eqref{eq:xDigitalization}, digitalization lowers the relative earnings advantage of the middle sector in period 2 while increasing it for the high sector.
+
+
+\paragraph{Human capital investment:} 
+Digitalization lowers the incentive to work in the middle sector in period 2. Consequently, households with $h < h_M/(1-\delta)$ reduce their human capital investment, while those with $h > h_M/(1-\delta)$ increase it. The effect is formalized in the following proposition.
+
+\begin{proposition}\label{prop:digitalization_human_capital}
+An anticipated digitalization shock decreases human capital investment among households with $h < h_M/(1-\delta)$, but increases it among those with $h > h_M/(1-\delta)$. Specifically, $\overline{z}^L_{full}$ and $\overline{z}^L_{part}$ decrease with $\gamma$, while $\overline{z}^M_{full}$ and $\overline{z}^M_{part}$ increase with $\gamma$.
+\end{proposition}
+\begin{proof}
+    See Appendix~\ref{appsec: proofs}.
+\end{proof}
+
+\noindent Digitalization influences labor supply and saving through two main channels: directly, by altering households’ period-2 labor income, and indirectly, by affecting their human capital investment decisions. In what follows, we focus on the indirect effects, while the more standard direct channel is discussed in Appendix \ref{appsec:digitalization-effects}.
+
+\paragraph{Labor supply:} Because full-time training and labor supply compete for time, households with $h<h_M/(1-\delta)$ shift away from full-time training and supply more labor in the first period, while households with $h>h_M/(1-\delta)$ become more likely to engage in full-time training and thus reduce period-1 labor supply. 
+
+\paragraph{Saving:} As established in Propositions \ref{prop:dadt} and \ref{prop:fulltime}, investing in human capital tends to crowd out saving for low-income households, but crowds in saving for high-income households. Therefore, when digitalization leads low-income households ($h < h_M/(1-\delta)$) to stop investing, and encourages high-income households ($h > h_M/(1-\delta)$) to start investing, optimal saving \emph{increases} for both groups. 
+
+
+
+\subsubsection{AI: effects of the skill-premium change and a higher high-sector cutoff}\label{sec:AI_raising_high_sector_cutoff}
+AI combines the skill-premium change in \eqref{eq:xDigitalization} with an increase in the high-sector cutoff from $h_H$ to $h_H'>h_H$ in period 2 (see \eqref{eq:xAI_expand}). The higher cutoff increases the period-1 human capital thresholds required to access the high sector with any effort level $e \in \{e_L, e_H\}$. Specifically, the upper bounds for non-learners ($\underline{h}_H(y)$), full-time learners ($\overline{h}_H(y)$), and part-time learners ($h_H\frac{1}{1-\delta}$) all rise by $(h_H' - h_H)\frac{1}{1-\delta}$.
+
+As a result, some households that previously could have remained in the high sector with $e=0$ under the original cutoff $h_H$ (i.e., those with $h'(0) > h_H$) may now find themselves reclassified into the middle sector if $h'(0) \in (h_H, h_H')$. For these households, the higher cutoff $h_H'$ in period 2 reduces the attractiveness of choosing $e=0$ and instead creates an incentive to invest in human capital to remain in the high sector -- provided that attaining $h_H'$ is feasible.
+
+Conversely, for households for whom $h_H'$ is unattainable even with the maximum effort ($e = e_H$), the raised cutoff diminishes the returns to training for the high sector, leading these households to opt for $e=0$ in period 1.
+
+\paragraph{Churning effect}
+Beyond the skill-premium effect of digitalization (Proposition~\ref{prop:digitalization_human_capital}), the higher cutoff under AI generates a \textit{churning} effect that causes some households to transition between different learner types.
+
+Specifically, it shifts some high-sector households with $h_H\frac{1}{1-\delta} < h < h_H'\frac{1}{1-\delta}$ from being non-learners to becoming part-time or full-time learners, depending on whether $h_H'$ is attainable through part-time or full-time investment.
+
+Similarly, it reclassifies households with $h_M\frac{1}{1-\delta} \leq h < h_H\frac{1}{1-\delta}$ across different learner types: some part-time learners may become full-time learners if $h_H'$ is attainable, while others—whether previously part-time or full-time learners—may become non-learners if achieving $h_H'$ is no longer feasible.
+
+
+\paragraph{Human capital investment and labor supply} Conditional on a given learner type, however, the within-type cutoffs in $z$ that determine labor supply and human capital investment remain unchanged from the skill-premium-only digitalization shock. The main effect of $h_H'$ is therefore to modify which learner type applies to each household.
+
+ 
+
+\paragraph{Saving}
+The \emph{churning} effect from the higher cutoff also affects households' saving behavior, since changes in learner type lead to different human capital investment decisions and, consequently, to different saving outcomes. For those who increase their human capital investment because of the higher cutoff, their saving changes by $\Delta(x,a;t)$, $\Delta_H(x,a;t)$ or $\Delta_{\text{full-time}}(x,a;t)$ with $t>1$. For those who decrease their human capital investment, their saving changes by $-\Delta(x,a;t)$ or $-\Delta_{\text{full-time}}(x,a;t)$.
+
+For households whose human capital investment remains unchanged, their saving responses largely mirror those under the skill-premium-only digitalization shock (Appendix \ref{appsec:digitalization-effects-saving}), with one notable exception: some households with $h_H\frac{1}{1-\delta} < h < h_H'\frac{1}{1-\delta}$ are reclassified to the middle sector absent any human capital investment. As a result, they anticipate lower period-2 income than under digitalization, leading to a change in their saving given by $\Delta(x,a;t<1)$.
+
+\subsection{Limitations of the two-period model}
+Up to this point, our analysis has focused on how anticipated technological change influences household-level decisions regarding human capital investment, labor supply, and saving within the framework of a two-period model. While this provides valuable insights into individual behavioral responses to technological change, understanding their broader, economy-wide implications requires moving to a more comprehensive setting -- a quantitative model with an infinite time horizon, endogenous asset accumulation, and general equilibrium feedback.
+
+\paragraph{General equilibrium (GE) effects} When households adjust their investment in human capital, labor supply, and savings in response to technological change, these changes aggregate up to affect the total supply of effective labor and capital in the economy. As these aggregates shift, they exert downward or upward pressure on the wage rate and the interest rate, feeding back into each household’s optimization problem. Thus, general equilibrium effects capture the intricate loop by which individual decisions shape, and are shaped by, the macroeconomic environment.
+
+\paragraph{Composition effects} Endogenizing human capital investment injects dynamism into how households sort themselves among the three skill sectors. When technological change occurs, individuals may choose to retrain, upskill, or even move to lower-skilled work, reshaping the distribution of labor across sectors. This shifting composition changes the relative size of each sector, with significant consequences for both aggregate outcomes and the distributional effects of technological change.
+
+
+\section{A Full Dynamic Quantitative Model \protect\label{sec:quant_model}}
+
+We now solve the full dynamic model with infinite horizon, endogenous asset accumulation, and general equilibrium. 
+We calibrate the model to reflect key features of the U.S. economy,
+capturing reasonable household heterogeneity. 
+
+\subsection{Calibration \protect\label{sec:calib}}
+
+We calibrate the model to match key features of the U.S. economy. Some parameters are set to standard values from the literature, while others are chosen to match targeted moments. Table \ref{tbl:para} summarizes
+the parameter values used in the benchmark model.
+
+\begin{table}
+\noindent{}%
+\noindent\begin{minipage}[t]{1\columnwidth}%
+\begin{center}
+\caption{\protect\label{tbl:para}Parameters for the Calibration}
+
+\begin{tabular}{crrll}
+\toprule 
+~Parameter  & Value  &  & Description  & Target or Reference\tabularnewline
+\midrule 
+$\beta$  & 0.91795 &  & Time discount factor  & Annual interest rate\tabularnewline
+$\rho_{z}$  & 0.948  &  & Persistence of $z$ shocks  & \citet{Chang2006}\tabularnewline
+$\sigma_{z}$  & 0.269  &  & Standard deviation of $z$ shocks  & \citet{Chang2006}\tabularnewline
+$\underline{a}$  & 0  &  & Borrowing limit  & See text\tabularnewline
+$\chi_{n}$  & 2.47  &  & Disutility from working  & Employment rate\tabularnewline
+$\chi_{e}$  & 1.48  &  & Disutility from HC effort  & See text\tabularnewline
+$\overline{n}$  & 1/3  &  & Hours worked  & Average hours worked\tabularnewline
+$e_{H}$  & 1/3  &  & High level of effort  & Average hours worked\tabularnewline
+$e_{L}$  & 1/6  &  & Low level of effort  & See text\tabularnewline
+$h_{M}$  & 0.41  &  & Human capital cutoff for M  & See text\tabularnewline
+$h_{H}$  & 0.96  &  & Human capital cutoff for H  & See text\tabularnewline
+$\lambda$  & 0.2  &  & Skill premium  & Earnings Gini\tabularnewline
+$\delta$  & 0.1  &  & HC depreciation rate & Standard value\tabularnewline
+$\alpha$  & 0.36  &  & Capital income share  & Standard value\tabularnewline
+$\delta_k$  & 0.1  &  & Capital depreciation rate  & Standard value\tabularnewline
+\bottomrule
+\end{tabular}
+\par\end{center}%
+\end{minipage}
+\end{table}
+
+The time discount factor, $\beta$, is calibrated to match an annual
+interest rate of 4 percent. We set $\chi_{n}$ to replicate an 80
+percent employment rate. We calibrate $\chi_{e}$ to match the fact
+that around 30 percent of the population invests in human capital in the U.S. \citep{oecd2025adultlearning}.
+
+We calibrate parameters regarding labor productivity process as follows.
+Recall that $z$ follows the AR(1) process in logs: $\log z'=\rho_{z}\log z+\epsilon_{z}$,
+where $\epsilon_{z}\sim N(0,\sigma_{z}^{2})$. The shock process is
+discretized using the \citet{tauchen1986finite} method, resulting in a transition
+probability matrix with 11 grids. We set the persistence parameter to $\rho_{z} = 0.948$ and the standard deviation to $\sigma_{z} = 0.269$, following the estimates reported in \citet{Chang2006}. In the quantitative analysis, we assume that the learning ability shock $y_t$ and the labor productivity shock $z_t$ are perfectly correlated, i.e., $y_t=z_t$.
+
+In the quantitative model, labor supply is a discrete choice between 0 and $\overline{n}=1/3$, so employed households devote one-third of their time endowment to work. The training constraint continues to permit the highest effort level only when households do not work, preserving the discrete trade-off between employment and full-time training. The high-level human capital accumulation
+effort, $e_{H}$ is assumed to equal $\overline{n}.$ The low-level
+effort, $e_{L}$ is set to half of $e_{H}$. The skill premium across
+sectors, $\lambda,$ is set at 0.2 to match the earnings Gini coefficient of 0.62 in the 2004 SCF.
+Human capital cutoffs, $h_{M}$ and $h_{H}$, are set so that the population shares in low, middle, and high sectors are, respectively, 20, 40, and 40 percent. This population distribution roughly matches the fractions of U.S. workers in 2014 who are employed in routine manual occupations (low sector), routine cognitive and non-routine manual (middle sector), and non-routine cognitive (high sector) \cite{cortes_disappearing_2017}.
+
+
+On the production side, we set the capital income share, $\alpha,$ to 0.36, and the depreciation rate, $\delta_k,$ to 0.1. For simplicity, we assume that human capital depreciates at the same rate, i.e., $\delta =0.1$.
+
+\subsection{Model Fit and Steady-State Distribution}
+
+Table \ref{tbl:moments} compares key moments generated by the model with their empirical counterparts.\footnote{Employment and inequality measures are computed from the 2004 Survey of Consumer Finances (SCF), which records income and earnings for 2003 and balance sheets at the 2004 interview. We use the full household sample with survey weights and average estimates across the five implicates. Earnings comprise wages and salaries plus an imputed labor component of business income; income is total before-tax household income excluding retirement-account withdrawals, and wealth is net worth. Employment is the fraction of households with positive annual earnings. The human capital investment ratio is taken from \citet{oecd2025adultlearning}.} The calibration targets three main moments: the employment rate, the human capital investment ratio, and the earnings Gini coefficient. The model matches all three at the reported precision: 0.80, 0.29, and 0.62, respectively.
+
+The income and wealth Gini coefficients are not directly targeted in the calibration and therefore provide additional measures of the model's distributional performance. The model generates an income Gini coefficient of 0.58, compared with 0.54 in the data, and a wealth Gini coefficient of 0.76, compared with 0.81 in the data. It thus somewhat overstates income inequality and understates wealth inequality.
+
+\begin{table}
+    \caption{\protect\label{tbl:moments}Key Moments}
+    
+    \begin{centering}
+    \begin{tabular}{lccccrrrc}
+    \hline 
+    Moment  &  &  &  & Data  &  &  &  & Model\tabularnewline
+    \hline 
+    ~~Employment rate  &  &  &  & 0.80  &  &  &  & 0.80\tabularnewline
+    ~~Human capital investment ratio  &  &  &  & 0.29  &  &  &  & 0.29\tabularnewline
+    ~~Gini coefficient for earnings  &  &  &  & 0.62  &  &  &  & 0.62\tabularnewline
+    ~~Gini coefficient for income  &  &  &  & 0.54  &  &  &  & 0.58\tabularnewline
+    ~~Gini coefficient for wealth  &  &  &  & 0.81  &  &  &  & 0.76\tabularnewline
+    \hline 
+    \end{tabular}
+    \par\end{centering}
+    {\scriptsize Note: Employment and inequality measures are based on the 2004 SCF, with income and earnings measured for 2003 and wealth at the 2004 interview. Employment is the fraction of households with positive annual earnings. The human capital investment ratio is from \citet{oecd2025adultlearning}. The employment rate, the human capital investment ratio, and the earnings Gini coefficient are targeted moments.}{\scriptsize\par}
+    \end{table}
+
+Table \ref{tab:SSdistribution} provides a more detailed assessment of the
+model's ability to reproduce the distributions of wealth and earnings.
+None of the quintile shares reported in the table is directly targeted in
+the calibration, so they provide additional evidence on the model's fit
+across different parts of the distribution.
+
+The model successfully generates the strong concentration of wealth at the top
+of the distribution. The top wealth quintile holds 78.1\% of aggregate wealth
+in the model, compared with 82.9\% in the data. Although the model shifts some
+wealth from the top quintile to the fourth quintile, it broadly reproduces the
+highly skewed shape of the empirical wealth distribution. The fit is
+closer for earnings: the model generates a top-quintile share of 63.0\%,
+compared with 61.9\% in the data, and the largest discrepancy across earnings
+quintile shares is 1.3 percentage points.
+
+\begin{table}[htbp]
+\centering
+\caption{Wealth and Earnings Distributions}
+\label{tab:SSdistribution}
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{5}{c}{Quintile} & Gini \\
+\cmidrule(lr){2-6}
+& 1st & 2nd & 3rd & 4th & 5th & \\
+\midrule
+\multicolumn{7}{c}{\textsc{Wealth Distribution}} \\
+\addlinespace
+Data  & $-0.2$ & 1.1 & 4.4 & 11.8 & 82.9 & 0.81 \\
+Model & 0.1    & 0.2 & 3.7 & 17.9 & 78.1 & 0.76 \\
+\addlinespace
+\multicolumn{7}{c}{\textsc{Earnings Distribution}} \\
+\addlinespace
+Data  & $-0.1$ & 4.4 & 12.1 & 21.7 & 61.9 & 0.62 \\
+Model & 0.0    & 4.1 & 10.8 & 22.1 & 63.0 & 0.62 \\
+\bottomrule
+\end{tabular}
+
+\begin{minipage}{0.92\textwidth}
+\scriptsize
+\textit{Note:} Quintile entries report the percentage of aggregate wealth or
+earnings held by each quintile. Data are from the 2004 SCF, with earnings
+measured for 2003 and net worth at the 2004 interview. Estimates use household
+survey weights and are averaged across the five implicates. Households are
+ranked separately according to wealth and earnings. The model statistics are computed from the stationary
+distribution. The quintile shares are not directly targeted in the calibration.
+\end{minipage}
+\end{table}
+
+\subsection{Digitalization and AI Shocks}
+
+To guide the choice of $\gamma$ for the benchmark digitalization shock, we use Panel Study of Income Dynamics (PSID) data on occupational real hourly earnings in 2003 and 2017.\footnote{The sample consists of male household heads aged 16--64 in nonagricultural wage and salary employment, restricted to occupations observed in both years and harmonized using three-digit \texttt{occ1990dd} codes. Hourly earnings are deflated using the annual CPI and winsorized at the 1st and 99th percentiles. Occupations are ranked by their employment-weighted average real hourly earnings across the two years. Fixed skill percentiles correspond to the midpoints of occupational employment-share intervals, using average employment across the two years. Wage growth is measured as the log difference in occupation-level mean real hourly earnings.} Figure~\ref{fig:wage_growth_calibration} shows that wage growth relative to the middle of the skill distribution is particularly strong at the lower end, with smaller gains at the upper end. The stronger gains at the bottom are consistent with the occupational evidence in \citet{DeyLoewenstein2019} and the lower-tail wage recovery documented by \citet{DeyHandwerkerPicconeVoorheis2022} and \citet{AeppliWilmers2022}.
+
+Guided by this pattern, we set $\gamma=0.3$ in the benchmark digitalization specification in \eqref{eq:xDigitalization}. With $\lambda=0.2$, this implies productivity increases of 7.5\% in the low sector and 5\% in the high sector, while leaving the middle sector unaffected. The larger proportional gain in the low sector is consistent with the asymmetry in the observed wage-growth profile. Given the initial employment distribution, the shock raises average labor productivity by 4\% before behavioral adjustments.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Real Hourly Earnings Growth by Occupational Skill Percentile, 2003--2017}
+    \label{fig:wage_growth_calibration}
+    \includegraphics[width=0.55\linewidth]{figure_204040calib/real_hourly_earnings.pdf}
+
+    \begin{minipage}{0.85\textwidth}
+    \scriptsize
+    \textit{Note:} The curve shows 100 times the log change in occupation-level mean real hourly earnings from 2003 to 2017, normalized by subtracting the change at the 50th skill percentile. Occupational skill ranks are held fixed. The curve is smoothed using a bandwidth of 0.8. Source: PSID.
+    \end{minipage}
+\end{figure}
+
+Relative to digitalization, the AI experiment additionally raises the human-capital threshold between the middle and high sectors as in \eqref{eq:xAI_expand}. Holding human capital at its initial steady-state distribution, the higher threshold $h_H'$ reduces the high-sector population share by approximately 7\% relative to its initial level, as shown by the No-HC path in Figure~\ref{fig:AI_plus_high}. This decline captures the mechanical reclassification of households from the high sector to the middle sector before endogenous human capital adjustment.
+
+In each experiment, the technological change is anticipated to arrive in 10 years, and households have full information about its timing. This allows us to study adjustment both before and after implementation.\footnote{Later, we discuss robustness to alternative assumptions regarding the magnitude and timing of digitalization.}
+
+Using the digitalization benchmark, we quantify how human capital responses shape transition dynamics and long-run outcomes. We then extend the analysis to AI to examine how a higher skill threshold changes these adjustment mechanisms and their aggregate and distributional implications.
+
+
+\section{The Digitalization Experiment}
+In the digitalization benchmark, digitalization is expected to increase the productivity of the low and high sectors, but not the middle sector. As a result, the earnings premium for the middle sector decreases, while the earnings premium for the high sector increases.
+
+
+\subsection{Human Capital Adjustments}
+Changes in earnings premiums incentivize households to adjust their human capital investments. 
+
+\begin{figure}
+    \begin{centering}
+    \caption{Steady-state Human Capital Distribution under Digitalization}
+    \includegraphics[width=0.8\linewidth]{figure_204040calib/h_dist.pdf}
+    \label{fig:hc_dist}    
+    \par\end{centering}
+    {\scriptsize Note: The curves compare the distributions before and after digitalization. The x-axis denotes the level of human capital, while the y-axis indicates the mass of households at each human capital level. The red vertical line marks the cutoff between the low and middle sectors, and the blue vertical line marks the cutoff between the middle and high sectors.}{\scriptsize\par}
+    \end{figure}
+     
+
+\paragraph{Steady-state distribution:}
+Figure \ref{fig:hc_dist} compares the initial and new steady-state human capital distributions, highlighting how households reallocate across sectors after digitalization. The x-axis reports human capital levels and the y-axis shows the mass of households at each level; the red and blue vertical lines indicate the low--middle and middle--high sector cutoffs, respectively.
+
+
+The gray shaded area indicates the overlap between the initial and new steady-state distributions. Within each sector, the distribution is left-skewed, consistent with human capital investment being concentrated among households near sectoral cutoffs; as illustrated by the decision rule in Figure \ref{fig:rule-diagram}, these households invest to move up or remain in more skilled sectors. The blue shaded area captures households exiting the middle sector after digitalization, and the pink shaded areas show where this mass is reallocated in the new steady state---toward the lower end of the low sector and the lower end of the high sector. This reallocation pattern highlights a divergence in human capital investment behavior across households. Proposition~\ref{prop:digitalization_human_capital} provides the formal characterization of this mechanism.
+
+
+ \begin{figure}
+     \begin{centering}
+    \caption{Transition Path for Human Capital Investment}
+    \includegraphics[width=0.7\linewidth]{figure_204040calib/agg_HC.pdf}
+    \label{fig:h_agg}
+    \par\end{centering}
+    {\scriptsize Note: The x-axis represents years. Human capital and average human capital are shown as percentage deviations from the initial steady state; the human capital investment share is shown as a percentage-point change. Digitalization is assumed to occur in period 10. “HC Pop. Share” denotes the fraction of households that make positive human capital investments, and “Average HC” denotes average human capital among those investing households.}{\scriptsize\par}
+\end{figure}
+
+\paragraph{Transition path}
+Figure \ref{fig:h_agg} traces the transition of aggregate human capital from the initial to the new steady state, together with its two margins: the extensive margin (the share of households making positive human capital investments) and the intensive margin (average human capital among investing households).
+
+As households move out of the middle sector and into the low and high sectors, aggregate human capital declines gradually along the transition path. This pattern is due to the fact that the increase in mass at the lower end of the low sector is larger than the increase in the high sector, as shown in Figure \ref{fig:hc_dist}.
+
+At the same time, human capital accumulation becomes more concentrated in a smaller group of households. The share of households making positive human capital investments falls steadily and settles about 4 percentage points below its initial steady-state level, while average human capital among investors rises and converges to roughly 12\% above its initial steady-state level.\footnote{The only exception to these patterns occurs in period 10, when the productivity effects of digitalization are realized.}
+
+
+
+\subsection{Job Polarization}\label{sec:jobpolar}
+
+\begin{figure}
+    \begin{centering}
+    \caption{Sectoral Population and Employment Transition}
+    \includegraphics[width=0.7\linewidth]{figure_204040calib/share}
+    \label{fig:tr_share}
+    \par\end{centering}
+    {\scriptsize Note: The x-axis represents years, and all panels show percentage-point changes from the initial steady state. Digitalization is assumed to occur in period 10. “Pop. Share” is the fraction of the total population in each sector. “Employment” is the employment rate conditional on sector membership: employed households in the sector divided by all households in that sector. The fraction of the total population employed in a sector equals its population share multiplied by its conditional employment rate.}{\scriptsize\par}
+\end{figure}
+
+An important implication of the human-capital response to digitalization is job polarization. Figure \ref{fig:tr_share} illustrates the transition paths of sectoral population shares and conditional employment rates. The middle sector contracts sharply: its population share falls by about 13 percentage points, and its within-sector employment rate declines by 16 percentage points. By contrast, both the low and high sectors experience increases in population shares and conditional employment rates. The fraction of the total population employed in a sector is the product of these two margins. These dynamics therefore imply a reallocation of \emph{workers} away from the middle sector and toward the low and high sectors after digitalization is introduced.
+
+\paragraph{Voluntary job polarization}
+This reallocation is consistent with the standard job-polarization pattern documented in the literature \parencites{Goos2014}, in which digitalization and automation disproportionately displace tasks typically performed by middle-skill workers. Our model, however, adds a complementary channel. Households can begin leaving the middle sector even before digitalization is implemented by adjusting their human-capital investment decisions: many middle-sector workers choose non-employment in order to invest in skills that improve their position in the post-digitalization labor market.\footnote{To highlight this mechanism, the model deliberately abstracts from any direct negative effect of digitalization on middle-sector workers.} This mechanism is formally characterized in Proposition~\ref{prop:digitalization_human_capital} in the two-period model above.
+
+\paragraph{Stronger employment-rate response in the low sector}
+A second result is that the within-sector employment rate rises much more in the low sector than in the high sector. In the new steady state, the low-sector employment rate increases by about 12 percentage points, whereas the high-sector employment rate rises by only 0.5 percentage points. This asymmetry highlights the stronger response along the low sector's employment margin.
+
+Two forces drive this pattern. First, digitalization raises productivity by 7.5\% in the low sector, compared with 5\% in the high sector. But this productivity gap alone is not enough to explain the difference in employment responses. The second force is heterogeneity in labor-supply elasticities: labor supply is more elastic in the low sector than in the high sector, so a given change in labor earnings generates a larger labor-supply response. Intuitively, because low-sector households consume less, their marginal utility of consumption is more sensitive to budget changes. As a result, a larger share of low-sector households is near the employment/non-employment margin \citep{Chang2006}.
+
+Figure~\ref{fig:employment_growth_data} provides empirical evidence consistent with the job-polarization pattern in Figure~\ref{fig:tr_share}.\footnote{The data, sample restrictions, and construction of occupational skill percentiles are described in the discussion of Figure~\ref{fig:wage_growth_calibration}.} Employment growth between 2003 and 2017 is stronger at both ends of the skill distribution than in the middle, particularly at the lower end, consistent with the model's stronger low-sector employment response. Similar employment-polarization patterns are documented by \citet{DeyLoewenstein2019}, \citet{CominDanieliMestieri2020}, and \citet{DwyerWright2019}.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Employment Growth by Occupational Skill Percentile, 2003--2017}
+    \label{fig:employment_growth_data}
+    \includegraphics[width=0.55\linewidth]{figure_204040calib/employment.pdf}
+
+    \begin{minipage}{0.85\textwidth}
+    \scriptsize
+    \textit{Note:} The curve shows 100 times the log change in total employment by occupation from 2003 to 2017, normalized by subtracting the change at the 50th skill percentile. Occupational skill ranks are held fixed. The curve is smoothed using a bandwidth of 0.8. Source: PSID.
+    \end{minipage}
+\end{figure}
+\FloatBarrier
+
+\subsection{Direct and Indirect Effects of Digitalization}
+The aggregate and distributional effects of digitalization reflect two forces: digitalization’s direct effects on sectoral productivity and households’ endogenous human capital responses. When digitalization changes productivity across sectors, it shifts labor earnings and, through income effects, affects labor supply and savings decisions. These changes alter aggregate labor and capital supplies, and thus aggregate outcomes. As productivity gains differ across sectors, the same mechanism also generates distributional effects.
+
+Sectoral productivity differences also reshape incentives to accumulate skills and move across sectors. As households reallocate, the composition of labor productivity changes, affecting both aggregate productivity and inequality. In particular, sectoral mobility changes households’ relative positions in the income and asset distributions.
+
+This section quantifies how important these human capital adjustments are for both transition dynamics and long-run outcomes. We compare the benchmark economy—where households adjust human capital endogenously—with a “No HC model,” in which human capital is fixed at its initial steady-state level throughout the digitalization transition. In both economies, households still choose consumption, savings, and labor supply endogenously.
+
+This comparison lets us decompose digitalization’s effects. The No-HC model isolates the direct effects of digitalization on aggregate and distributional outcomes by shutting down human capital adjustment. The gap between the benchmark and No-HC paths then identifies the indirect effects that operate through endogenous human capital accumulation. Together, this decomposition clarifies the role of human capital dynamics in shaping the overall consequences of digitalization.\footnote{We also examine the general equilibrium channel of digitalization effects by comparing the benchmark model with a fixed-factor-prices model. As this channel is not our main focus and does not produce qualitative differences in results, we relegate the discussion to Appendix~\ref{sec:GE_channel}.}
+
+\subsection{Aggregate Outcomes}\label{sec:result}
+
+\begin{figure}
+\begin{centering}
+\caption{\protect\label{fig:no_hc_1}Transition Path of Aggregate Variables:
+Benchmark vs. No HC Models.}
+\includegraphics[width=0.7\linewidth]{figure_204040calib/nohc_agg.pdf}
+\par\end{centering}
+
+
+{\scriptsize Note: The transition paths of aggregate variables: benchmark vs. No HC models. The x-axis represents years. Employment and the return on capital are shown as percentage-point changes from the initial steady state; the other variables are shown as percentage deviations. Digitalization is assumed to occur in period 10. The No HC model is an economy in which workers maintain their initial steady-state level of human capital throughout the digitalization transition until the new steady state is reached.}{\scriptsize\par}
+\end{figure}
+
+Figure \ref{fig:no_hc_1} reports transition paths for output, consumption, investment, employment, and factor prices (the wage rate and the return to capital). Blue solid lines denote the benchmark economy with endogenous human capital adjustment, and black dashed lines denote the No-HC economy in which human capital is fixed.
+
+\subsubsection{Digitalization's direct impacts via productivity changes}
+
+The No-HC model isolates the direct effects of digitalization. In the long run, digitalization raises output, consumption, investment, and employment. Before period 10, however, output and investment fall, while consumption and employment remain broadly stable.
+
+The intuition is straightforward. Prior to digitalization implementation, sectoral productivities are unchanged; what changes is that households anticipate future productivity gains in the low and high sectors. Higher expected lifetime income leads households to save less and consume more, which lowers the aggregate capital stock. With less capital, output declines, the marginal product of labor falls, and the marginal product of capital rises. Employment changes little in this phase because current production technologies have not yet shifted.
+
+Once digitalization arrives, productivity in the low and high sectors increases, raising labor income, employment, and output in those sectors. Because these gains are labor-augmenting, the supply of efficient labor units expands, putting downward pressure on wages and upward pressure on capital returns. Endogenous adjustments in employment and investment partially offset these factor-price movements. As a result, in the new steady state, wages are slightly below their initial level, while capital returns are slightly above it.
+
+\subsubsection{Digitalization's indirect impacts via human capital responses}
+
+Comparing the benchmark and No-HC paths identifies the indirect effects that operate through endogenous human capital adjustment. These effects are most visible in employment dynamics.
+
+Before period 10, employment declines in the benchmark economy because some households temporarily withdraw from work to invest in human capital and prepare for the post-digitalization environment.\footnote{Empirical studies, such as \citet{Lerch2021} and \citet{Faber2022}, support the short-term adverse effects of automation on labor markets.} Since productivity is unchanged during this anticipation phase, lower employment directly reduces output. Under consumption smoothing, most of this output loss is absorbed by lower investment. The employment decline also dampens the pre-digitalization movements in wages and capital returns found in the No-HC model.
+
+After digitalization is introduced, employment recovers as productivity rises. Even so, continued human capital investment---especially among middle-sector households---keeps employment below the No-HC path, so the long-run net effect on employment is close to zero. At the same time, output, consumption, and investment are all higher in the benchmark economy, because endogenous skill accumulation reallocates labor toward the low and high sectors and improves the economy’s ability to capture digitalization-driven productivity gains.
+
+This reallocation also flips the long-run factor-price results: with endogenous human capital adjustment, the direct negative effect of digitalization on wages becomes a positive net effect, while the direct positive effect on capital returns becomes a negative net effect. 
+
+Aggregate outcomes therefore reflect both the productivity gains from digitalization and households' endogenous human capital responses.
+
+\subsection{Distributional Outcomes}
+
+Distributional outcomes are even more sensitive to endogenous human capital adjustment than aggregate outcomes. Figure \ref{fig:no_hc_gini} plots transition paths of Gini coefficients for earnings, total income, consumption, wealth (asset holdings), and human capital. Black dashed lines show the No-HC model (direct digitalization effects with fixed human capital), while blue solid lines show the benchmark model with endogenous human capital adjustment.
+
+\subsubsection{Income, earnings, and consumption inequalities}
+Comparing the No-HC and benchmark paths shows that human capital responses materially reshape digitalization’s effects on earnings, income, and consumption inequality.
+
+\paragraph{Digitalization's direct impacts:}
+With human capital fixed, distributional changes are driven mainly by sectoral productivity gains in the low and high sectors (7.5\% and 5\%, respectively). Accordingly, before period 10 there is little movement in the earnings and income Gini coefficients. After digitalization is implemented, both earnings and income inequality decline: higher productivity raises earnings in the low sector, while lower wages in the middle sector compress the overall distribution. Consumption inequality remains broadly stable throughout the transition.
+
+\paragraph{Effects of digitalization-induced human capital adjustments:}
+Allowing human capital to adjust endogenously generates pronounced job polarization (Section \ref{sec:jobpolar}). Households that would otherwise remain in middle-sector jobs reallocate toward either the low or high sector. Those moving down experience lower labor earnings, while those moving up gain higher earnings. This widening dispersion raises both earnings and income inequality, before and after digitalization adoption. As these income gaps expand, consumption inequality rises as well.
+
+
+\begin{figure}
+    \begin{centering}
+    \caption{\protect\label{fig:no_hc_gini}Transition Path of Inequality Measures: Benchmark vs. No HC Models.}
+    \par
+    \includegraphics[width=0.7\linewidth]{figure_204040calib/nohc_gini.pdf}
+    \par\end{centering}
+    {\scriptsize Note:  The transition paths of inequality measures: benchmark vs. No HC models. The x-axis represents years, and the y-axis shows the percentage deviation from the initial steady state. Digitalization is assumed to occur in period 10. The No HC model is an economy in which workers maintain their initial steady-state level of human capital throughout the digitalization transition until the new steady state is reached.}{\scriptsize\par}    
+    \end{figure}
+
+
+\subsubsection{Human capital and wealth inequalities} 
+
+Human-capital inequality (Gini) rises already during the anticipation phase and continues to increase after digitalization adoption. This pattern is a direct consequence of households reallocating from the middle sector toward the low and high sectors.
+
+The dynamics of wealth inequality are more nuanced. The wealth Gini increases after digitalization adoption in both models, but the rise is smaller in the benchmark economy than in the No-HC economy. This comparison indicates that human capital responses mitigate, rather than amplify, digitalization’s unequalizing effect on wealth. 
+
+To clarify the mechanism, it is useful to first describe the direct response of household saving in the No-HC economy and then explain how endogenous human-capital adjustment modifies it. Figure \ref{fig:asset_sector} shows the transition paths of average asset holdings by households in each sector.
+
+\paragraph{Digitalization's direct impacts:} Without human-capital adjustment, digitalization affects household saving only through income effects. In the low and high sectors, households reduce saving before period 10 because they expect higher future labor income; after digitalization is implemented, they increase saving as labor income rises. In contrast, middle-sector households anticipate a negative income effect from lower wages and therefore increase saving before period 10. Once digitalization is introduced and wages recover, they reduce saving.
+
+\paragraph{Effects of digitalization-induced human capital adjustments:}
+
+
+Allowing human capital to adjust significantly changes average household saving in all three sectors. The most pronounced shift occurs in the middle sector, where average saving rises markedly; this is the main reason why endogenous human-capital responses mitigate digitalization’s unequalizing effect on wealth.
+
+Two channels drive this result. First, a composition channel: as households move out of the middle sector, less productive households disinvest in human capital and sort into the low sector, while more productive households increase human capital investment and move up to the high sector. Because the share moving down exceeds the share moving up, the remaining middle-sector population is positively selected on productivity. Second, a saving-crowding-in channel: as implied by Propositions~\ref{prop:dadt} and~\ref{prop:fulltime}, human capital investment crowds in saving for high-income households. Because the composition channel raises the average productivity of the middle sector, more middle-sector households now fall into the range where human capital investment crowds in saving, boosting asset accumulation in the middle of the distribution. Together, these two channels narrow the gap between the middle and the top.\footnote{At the same time, average assets in the high sector decline as relatively low-wealth households move up from the middle sector. In the low sector, average assets also fall because the low-sector population is negatively selected on productivity.}
+
+\begin{figure}
+    \centering
+    \caption{Sectoral Average Asset Transition: Benchmark vs. No HC Models}
+    \includegraphics[width=0.7\linewidth]{figure_204040calib/nohc_asset}
+    \label{fig:asset_sector}
+
+    \begin{flushleft}
+    \scriptsize
+    Note: The transition paths within each sector. “Average Asset” is defined as the total assets in a given sector divided by that sector’s population share. The x-axis represents years, and the y-axis shows the percentage (or percentage point) deviation from the initial steady state. Digitalization is assumed to occur in period 10. The No HC model is an economy in which workers maintain their initial steady-state level of human capital throughout the digitalization transition until the new steady state is reached.
+    \end{flushleft}
+\end{figure}
+
+Figure~\ref{fig:asset_growth_data} provides complementary empirical evidence for the sectoral asset pattern in Figure~\ref{fig:asset_sector}.\footnote{The data, sample restrictions, and occupational skill ranks are described in the discussion of Figure~\ref{fig:wage_growth_calibration}. Real total assets are deflated using the annual CPI and winsorized at the 1st and 99th percentiles.} Median real asset growth is relatively strong in the lower middle of the skill distribution and weaker at the bottom and across much of the upper half.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Real Total Asset Growth by Occupational Skill Percentile, 2003--2017}
+    \label{fig:asset_growth_data}
+    \includegraphics[width=0.55\linewidth]{figure_204040calib/real_total_assets.pdf}
+
+    \begin{minipage}{0.85\textwidth}
+    \scriptsize
+    \textit{Note:} The curve shows 100 times the log change in occupation-level median real total assets from 2003 to 2017, normalized by subtracting the change at the 50th skill percentile. Occupational skill ranks are held fixed. The curve is smoothed using a bandwidth of 0.8. The data report occupational medians, whereas Figure~\ref{fig:asset_sector} reports sectoral means. Source: PSID.
+    \end{minipage}
+\end{figure}
+\FloatBarrier
+
+\subsection{Robustness}
+In the benchmark economy, digitalization is introduced so that $\gamma$ reaches 0.3 in period 10. We now show that the main results are robust to alternative assumptions regarding both the magnitude and the timing of digitalization adoption. First, we consider alternative terminal values of $\gamma$, namely $\gamma=0.2$ and $\gamma=0.4$. We next consider a gradual-adoption specification in which digitalization is phased in over time and becomes fully implemented by period 10. Specifically, $\gamma$ is assumed to increase linearly over time until it reaches its new long-run value in period 10.
+
+ Figures \ref{fig:gamma02_nohc_agg} and \ref{fig:gamma04_nohc_agg} in the Appendix present the aggregate and distributional effects under $\gamma=0.2$ and $\gamma=0.4$. The main qualitative results remain unchanged. Relative to the model without endogenous human capital accumulation, the model with human capital generates a larger increase in GDP and a larger decline in employment, as workers reduce labor supply in order to invest in human capital during the transition. These endogenous human capital responses also continue to generate voluntary job polarization, leading to higher income and consumption inequality. Wealth inequality also remains lower in the benchmark model than in the model without human capital accumulation.
+
+Figure \ref{fig:smooth_nohc_agg} in the Appendix reports the results for the gradual-adoption case. The qualitative implications are again very similar to those in the benchmark.
+
+Overall, these robustness exercises confirm that our main qualitative results are not sensitive to either the magnitude of the digitalization shock or the timing of its adoption.
+
+
+\section{Extension: Artificial Intelligence}
+In the AI experiment, AI changes more than the skill premium: it also changes what firms classify as ``high-skill'' work by increasing the cutoff for entering the high sector. This tighter threshold implies that some workers who would previously have remained in the high sector are reclassified into the middle sector unless they increase their human capital investment. 
+
+\subsection{High-sector Human Capital and Saving Adjustments}\label{sec:AI_plus_HC}
+
+\begin{figure}
+    \begin{centering}
+    \caption{\protect\label{fig:AI_plus_high} High-Sector Population and Human Capital in AI Experiment}
+    \par
+    \includegraphics[width=0.7\linewidth]{figure_204040calib/nohc_high_plus.pdf}
+    \par\end{centering}
+    {\scriptsize Note:  Transition paths of the high-sector population share, total human capital, and average assets in the AI experiment: benchmark vs. No HC models. The x-axis represents years, and the y-axis shows the percentage deviation from the initial steady state. AI introduction is assumed to occur in period 10.}{\scriptsize\par}
+    
+    \end{figure}
+
+A higher high-sector cutoff generates a \textbf{churning effect} (Section \ref{sec:AI_raising_high_sector_cutoff}). Workers close to the new threshold have stronger incentives to invest in human capital to remain in high-sector employment, whereas those far below it may scale back learning because moving into the high sector becomes less attainable.
+
+Quantitatively, this churning effect leads to a significant increase in human capital investment among high-sector households relative to the digitalization experiment. Figure~\ref{fig:AI_plus_high} reports the transition dynamics of the high-sector population share and total human capital. Without human capital adjustment, the high-sector population share falls by about 7\% relative to its initial steady-state level. With endogenous adjustment, the skill-investment response reverses this decline: the high-sector population share and total human capital both rise above their initial levels, with the population share ending about 0.8\% higher.
+
+This concentration of skill investment among high-sector -- and therefore high-productivity -- households also crowds in precautionary saving, as highlighted by Propositions~\ref{prop:dadt} and~\ref{prop:fulltime}. The right panel of Figure~\ref{fig:AI_plus_high} shows the transition path of average assets in the high sector. Relative to the digitalization experiment, high-sector average assets are about 3\% higher in the new steady state, while they are essentially unchanged in the digitalization benchmark.
+
+
+
+    
+
+
+
+\subsection{Aggregate and Distributional Implications}
+
+\begin{figure}
+\begin{centering}
+\caption{\protect\label{fig:AI_plus} Aggregate Variables in the AI Experiment: Benchmark vs. No HC Models.}
+\includegraphics[width=0.7\linewidth]{figure_204040calib/nohc_agg_plus.pdf}
+\par\end{centering}
+{\scriptsize Note: The transition paths of aggregate variables in the AI experiment: benchmark vs. No HC models. The x-axis represents years. Employment and the return on capital are shown as percentage-point changes from the initial steady state; the other variables are shown as percentage deviations. AI introduction is assumed to occur in period 10.}{\scriptsize\par}
+\end{figure}
+
+Because the churning effect induces a sharper increase in human-capital investment and precautionary saving among high-sector households than in the digitalization experiment, the AI economy differs from the digitalization benchmark in two important ways: the indirect human-capital channel accounts for a larger share of AI’s aggregate effects, and both human-capital and wealth inequality rise more strongly.
+
+Figure~\ref{fig:AI_plus} shows the transition dynamics of aggregate variables. Qualitatively, the pattern is similar to the digitalization experiment: AI adoption still raises real activity over the transition. Quantitatively, however, the underlying composition changes. Two offsetting forces are at work. On the one hand, the higher high-sector cutoff mechanically reclassifies some workers from the high sector to the middle sector, muting AI’s direct productivity effect. On the other hand, this reclassification amplifies the human capital channel via the churning mechanism, prompting households to invest more aggressively in human capital to meet the higher threshold (Section~\ref{sec:AI_plus_HC}). As a result, aggregate activity remains broadly comparable to the digitalization benchmark, but a larger portion of the total effect operates through endogenous human-capital accumulation.
+
+Figure~\ref{fig:AI_plus_gini} reports the transition dynamics of inequality measures. Income, earnings, and consumption inequality evolve much as in the digitalization benchmark. By contrast, human-capital and wealth inequality respond more strongly. The churning effect widens dispersion in human capital investments: relatively productive households invest more and regain high-sector access, while others fall behind. The skill investment among high-productivity households also crowds in precautionary saving, making asset accumulation more top-heavy and amplifying wealth inequality relative to the digitalization benchmark. In the No-HC model, however, wealth-inequality responses are broadly similar across the digitalization and AI specifications, indicating that the additional increase under AI is driven by endogenous human-capital adjustment rather than by the direct productivity effect.\footnote{As an additional robustness check, we consider alternative increases in the high-sector entry threshold. The main results remain qualitatively similar. The corresponding results are available upon request.}
+
+
+
+
+
+
+\begin{figure}
+    \begin{centering}
+    \caption{\protect\label{fig:AI_plus_gini}Inequality Measures in the AI Experiment: Benchmark vs. No HC Models.}
+    \par
+    \includegraphics[width=0.7\linewidth]{figure_204040calib/nohc_gini_plus.pdf}
+    \par\end{centering}
+    {\scriptsize Note:  The transition paths of inequality measures in the AI experiment: benchmark vs. No HC models. The x-axis represents years, and the y-axis shows the percentage deviation from the initial steady state. AI introduction is assumed to occur in period 10.}{\scriptsize\par}
+    
+    \end{figure}
+
+
+
+
+
+
+
+
+\section{Conclusion}
+
+This paper studies how changes in skill premia translate into human capital investment, labor-supply and saving decisions, and aggregate and distributional outcomes. We develop an incomplete-markets general equilibrium model in which households adapt to anticipated technological change through these joint decisions. Digitalization provides the benchmark setting for studying this adjustment, and an AI extension introduces a higher skill threshold for high-sector employment. The central mechanism is the interaction between skill accumulation, the time cost of training, and asset accumulation under uninsured income risk.
+
+In the benchmark experiment, productivity gains in the low- and high-skill sectors reduce the relative attractiveness of middle-skill work. This generates endogenous divergence in human capital investment incentives and leads to what we call voluntary job polarization. Many middle-sector households begin to adjust before digitalization is implemented, with some moving toward the low sector and others withdrawing from work temporarily to invest in skills aimed at high-sector employment. These human capital responses amplify the long-run gains in output, consumption, and investment relative to a counterfactual economy with fixed human capital, but they also dampen employment during the transition and raise income and consumption inequality through stronger polarization.
+
+Household saving responses also shape the distributional consequences of human capital adjustment. Under digitalization, endogenous human capital adjustment mitigates the rise in wealth inequality. The reason is that middle-sector households facing retraining risk increase saving for precautionary reasons, strengthening asset accumulation in the middle of the wealth distribution. The AI extension shows how these adjustment mechanisms change when technological progress also raises the human-capital threshold for high-sector employment. This produces a churning effect near the new cutoff: households close to the threshold invest more aggressively to retain access, while those further below reduce investment. Because the additional training and precautionary saving become concentrated among relatively high-productivity households, wealth accumulation becomes more top-heavy and wealth inequality rises more strongly than under digitalization.
+
+The analysis highlights how households' endogenous skill, labor-supply, and saving decisions transmit changes in technology and skill premia to aggregate activity and inequality. 
+
+There are several promising directions for future research. One important extension is to enrich the way AI is modeled. In our framework, digitalization operates through sector-specific productivity shifts, while AI combines those shifts with a higher human-capital threshold for high-skill employment. This structure is useful for isolating the human-capital adjustment channel, but future work could consider richer forms of technological change in which AI both substitutes for and complements tasks along a broader task spectrum, for example by modeling tasks ranked by complexity as in \citet{Korinek2024}. Relatedly, allowing for more flexible substitution patterns or sector-specific wages could provide a more realistic account of how AI reshapes relative earnings and retraining incentives across different parts of the labor market.
+
+A second important direction is to study policy design under alternative AI scenarios. If AI changes both the returns to skills and the incentives to accumulate them, then the effects of redistribution, training subsidies, social insurance, and public insurance against displacement risk may depend crucially on the nature of the technological change itself. Examining these interactions would help clarify which policies are most effective in supporting adjustment, limiting inequality, and improving welfare during the transition to an AI-intensive economy. Finally, it would also be valuable to relax perfect foresight and allow households to learn gradually about the timing, scale, and incidence of AI adoption.
+
+
+
+\printbibliography
+
+
+
+\appendix
+% Ensure equation numbers in the appendix are labeled by section: e.g., A.1, B.2, etc.
+\renewcommand{\theequation}{\thesection.\arabic{equation}}
+\makeatletter
+\@addtoreset{equation}{section}
+\makeatother
+
+% Ensure figure numbers in the appendix are labeled by section: e.g., A.1, B.2, etc.
+\renewcommand{\thefigure}{\thesection.\arabic{figure}}
+\makeatletter
+\@addtoreset{figure}{section}
+\makeatother
+
+\clearpage
+\begin{center}
+    {\LARGE \textbf{Appendix}}
+\end{center}
+
+{
+\fontsize{10}{11.5}\selectfont
+\section{Household Decision Rule Cutoffs}
+\subsection{Additional cutoffs formulae for households}
+\label{app:cutoff_formulae}
+\begin{align}
+    \overline{z}^M_{non}(a,h)&:=\frac{(\exp(\frac{\chi_n}{1+\beta})-1)
+    [(1+r)a+\frac{w'z'}{1+r'}]}{w\left(1+\mathbbm{1}_{h > h_H}\lambda\right)}  \label{eq:z-non-M} \\
+    \overline{z}^M_{full}(a,h)&:=\frac{(\exp(\frac{\chi_n-\chi_e e_H}{1
+    +\beta})-1)[(1+r)a+\frac{w'z'(1+\lambda)}{1+r'}]+\lambda\frac
+    {w'z'}{1+r'}}{w\left(1+\mathbbm{1}_{h > h_H}\lambda\right)} \label{eq:z-slow-M} \\
+    \underline{z}^M_{part}(a,h)&:=\frac{(\exp(\frac{\chi_n}{1+\beta})
+    -1)[(1+r)a+\frac{w'z'(1+\lambda)}{1+r'}]}{w\left(1+\mathbbm{1}_{h > h_H}\lambda\right)} \label
+    {eq:z-fast-lower-M} \\
+    \overline{z}^M_{part}(a,h)&:=\frac{\left\{\lambda\left[\exp(\frac
+    {\chi_e e_L}{1+\beta})-1\right]^{-1}-1\right\}\frac{w'z'}{1+r'}-
+    (1+r)a}{w\left(1+\mathbbm{1}_{h > h_H}\lambda\right)}  \label{eq:z-fast-upper_M} \\
+    \overline{z}^H_{non}(a)&:=\frac{(\exp(\frac{\chi_n}{1+\beta})-1)[(1+r)a+\frac{w'z'(1+\lambda)}{1+r'}]}{w(1+\lambda)}  
+\end{align}
+
+\subsection{Parameter restrictions for cutoffs ranking}
+\label{app:cutoff_ranking}
+To guarantee that $(n=0,e=e_H)$ dominates $(n=0,e=0)$, we need a lower bound for $\lambda$.
+The full-time learners prefer $(n=0,e=e_H)$ if and only if
+\begin{equation*}
+    (1+\beta)\ln c(n=0,e=e_H) - \chi_e e_H \geq (1+\beta)\ln c(n=0,e=0)
+\end{equation*}
+or equivalently:
+\begin{align}
+    \lambda \geq \underline{\lambda}_1&:=\frac{(1+r)a+\frac{w'z'}{1+r'}}{\frac{w'z'}{1+r'}}\left(1-\frac{1}{\exp(\frac{\chi_e e_H}{1+\beta})}\right) \text{ if } h<h_M\frac{1}{1-\delta} \label{app:lambda1} \\
+    \lambda \geq \underline{\lambda}_3&:=\frac{(1+r)a+\frac{w'z'}{1+r'}}{\frac{w'z'}{1+r'}}\left(\exp(\frac{\chi_e e_H}{1+\beta})-1\right) \text{ if } h \geq h_M\frac{1}{1-\delta} \label{app:lambda3} 
+\end{align}
+    
+
+\bigskip
+\noindent
+To avoid $(n=1,e=e_L)$ from being a dominated choice, we need another lower bound for $\lambda$.
+To see it, recall that $(n=1,e=0)$ is better than $(n=1,e=e_L)$ if $z>\overline{z}_{part}$, and $(n=1,e=e_L)$ is better than $(n=0,e=e_L)$ if $z>\underline{z}_{part}$. $(n=1,e=e_L)$ is therefore the best choice over the interval $(\underline{z}_{part},\overline{z}_{part})$. For such an interval to exist, it must be the case that when $z=\underline{z}_{part}$, $z<\overline{z}_{part}$. $z=\underline{z}_{part}$ means that the part-time learners are indifferent between $(n=1,e=e_L)$ and $(n=0,e=e_L)$ so that
+\begin{align}
+    (1+r)a+wzx(h)+\frac{w'z'}{1+r'}&=\exp(\frac{\chi_n}{1+\beta})\left[(1+r)a+\frac{w'z'}{1+r'}\right] \text{ if } h<h_M\frac{1}{1-\delta} \\
+    (1+r)a+wzx(h)+\frac{w'z'(1+\lambda)}{1+r'}&=\exp(\frac{\chi_n}{1+\beta})\left[(1+r)a+\frac{w'z'(1+\lambda)}{1+r'}\right] \text{ if } h \geq h_M\frac{1}{1-\delta} 
+\end{align}
+For the part-time learners to prefer $(n=1,e=e_L)$ over $(n=1,e=0)$, we need
+\begin{equation}\label{app:eL}
+    (1+\beta)\ln\frac{c(n=1,e=e_L)}{c(n=1,e=0)} \geq \chi_e e_L
+\end{equation}
+If $h<h_M\frac{1}{1-\delta}$, inequality (\ref{app:eL}) is:
+\begin{equation*}
+    (1+\beta)\ln\frac{(1+r)a+wzx(h)+\frac{w'z'}{1+r'}}{(1+r)a+wzx(h)+\frac{w'z'(1-\lambda)}{1+r'}} \geq \chi_e e_L 
+\end{equation*}
+Evaluating the left-hand-side at $z=\underline{z}_{part}$ yields:
+\begin{equation}
+    \lambda \geq \underline{\lambda}_2:=\frac{(1+r)a+\frac{w'z'}{1+r'}}{\frac{w'z'}{1+r'}}\left(1-\frac{1}{\exp(\frac{\chi_e e_L}{1+\beta})}\right)\exp(\frac{\chi_n}{1+\beta}) \label{app:lambda2}
+\end{equation}
+
+\noindent If $h>h_M\frac{1}{1-\delta}$, inequality (\ref{app:eL}) is:
+\begin{equation*}
+    (1+\beta)\ln\frac{(1+r)a+wzx(h)+\frac{w'z'(1+\lambda)}{1+r'}}{(1+r)a+wzx(h)+\frac{w'z'}{1+r'}} \geq \chi_e e_L 
+\end{equation*}
+Evaluating the left-hand-side at $z=\underline{z}_{part}$ yields:
+\begin{equation}
+    \lambda \geq \underline{\lambda}_4:=\frac{(1+r)a+\frac{w'z'}{1+r'}}{\frac{w'z'}{1+r'}}\frac{\left(\exp(\frac{\chi_e e_L}{1+\beta})-1\right)\exp(\frac{\chi_n}{1+\beta})}{\exp(\frac{\chi_e e_L}{1+\beta})+\exp(\frac{\chi_n}{1+\beta})-\exp(\frac{\chi_e e_L + \chi_n}{1+\beta})} \label{app:lambda4}
+\end{equation}
+
+We have that $\underline{\lambda}_1>\underline{\lambda}_2$ and $\underline{\lambda}_3>\underline{\lambda}_4$ if 
+\begin{equation} \label{app:eH}
+    \exp(\frac{\chi_e e_H}{1+\beta})>\frac{\exp(\frac{\chi_e e_L}{1+\beta})}{\exp(\frac{\chi_e e_L}{1+\beta})+\exp(\frac{\chi_n}{1+\beta})-\exp(\frac{\chi_e e_L + \chi_n}{1+\beta})}
+\end{equation}
+Therefore, the inequality above implies that the conditions (\ref{app:lambda1}) and (\ref{app:lambda3}) are sufficient for the conditions (\ref{app:lambda2}) and (\ref{app:lambda4}). Furthermore, $\lambda_3 \geq \lambda_1$ so that the condition (\ref{app:lambda3}) is sufficient for the condition (\ref{app:lambda1}). 
+
+We can then conclude that the conditions (\ref{app:lambda3}) and (\ref{app:eH}) are sufficient for 1) the slower learners always prefers $(n=0,e=e_H)$ over $(n=0,e=0)$, and 2) $\overline{z}_{part}>\underline{z}_{part}$, i.e., there exists state space where $(n=1,e=e_L)$ is optimal.
+
+% \subsection{Other cutoffs ranking for the two-period Model}
+% For the part-time learners, their cutoffs rank as follows 
+% \begin{align}
+%     \frac{\overline{z}^L_{part}(a)}{1-\lambda}&>\overline{z}^L_{part}(a)>\overline{z}^M_{part}(a)>\frac{\overline{z}^M_{part}(a)}{1+\lambda}  \\
+%     \frac{\underline{z}^L_{part}(a)}{1-\lambda}&>\underline{z}^M_{part}(a)>\underline{z}^L_{part}(a)>\frac{\underline{z}^M_{part}(a)}{1+\lambda}
+% \end{align}
+% For the full-time learners, the rank of their cutoffs is
+% \begin{equation}
+%     \frac{\overline{z}^L_{full}(a)}{1-\lambda}>\overline{z}^M_{full}(a)>\overline{z}^L_{full}(a)>\frac{\overline{z}^M_{full}(a)}{1+\lambda}
+% \end{equation}
+% For the non-learners, the rank of their cutoffs is
+% \begin{align}
+% \frac{\overline{z}^L_{non}(a)}{1-\lambda} > \overline{z}^M_{non}(a) & > \frac{\overline{z}^H_{non}(a)}{1+\lambda} > \frac{\overline{z}^M_{non}(a)}{1+\lambda}\\
+% \overline{z}^M_{non}(a) & > \overline{z}^L_{non}(a)
+% \end{align}
+
+\subsection{Labor supply and human capital investment when $y$ perfectly correlats with $z$}\label{appendix:decision_rule_diagram}
+
+\begin{figure}[t]
+    \centering
+    {\input{figure_204040calib/Figure1_yequalz.tex}}
+    \caption{Decision Rule Diagram for $h_M \leq h < h_M(1-\delta)^{-1}$}
+    \begin{flushleft}
+    \footnotesize
+    The human capital $h$ changes along the horizontal axis and idiosyncratic productivity $z$ changes along the vertical axis. The two diagonal lines, $\overline{z}_M(h)$ and $\underline{z}_M(h)$, separate the state space into three areas: the unshaded area represents non-learners, the lightly shaded area full-time learners, and the darkly shaded area part-time learners. The areas are divided by four dashed horizontal lines associated with cutoffs $\overline{z}^L_{non}$, $\overline{z}^L_{full}$, $\underline{z}^L_{part}$, and $\overline{z}^L_{part}$, which are functions of asset holdings $a$.
+    \end{flushleft}
+    \label{fig:rule-diagram_yequalz}
+\end{figure}
+
+When the learning ability $y$ is perfectly correlated with the idiosyncratic productivity $z$, the decision rule $(n,e)$ is a function of states $(z,h,a)$ instead of $(z,h,a,y)$.
+
+
+Figure \ref{fig:rule-diagram_yequalz} illustrates the decision rule $(n,e)$ for households with $h_M \leq h<h_M\frac{1}{1-\delta}$. The human capital $h$ changes along the horizontal line and the idiosyncratic productivity $z$ changes along the vertical line. The two diagonal lines, $\overline{z}_M(h)$ and $\underline{z}_M(h)$ are defined as:
+\begin{equation}\label{eq:zm}
+    \underline{z}_M(h):=\frac{h_M-(1-\delta)h}{e_H}; \qquad \overline{z}_M(h):=\frac{h_M-(1-\delta)h}{e_L} 
+\end{equation}
+They separate the state space into three areas: the unshaded area represents the non-learners, the lightly-shaded area represents the full-time learners, and the darkly-shaded area represents the part-time learners. The areas are divided by dashed horizontal lines associated with cutoffs $\overline{z}^L_{non}(a)$, $\overline{z}^L_{full}(a)$, $\underline{z}^L_{part}(a)$, and $\overline{z}^L_{part}(a)$ defined in (\ref{eq:z-non}), (\ref{eq:z-slow}), (\ref{eq:z-fast-lower}), and (\ref{eq:z-fast-upper}).
+
+
+This decision rule diagram is representative for households in other four ranges of human capital. Figure \ref{fig:e-digram_yequalz} illustrates the regions in which households make positive human capital investments. Striped shading highlights where investment occurs, with dark areas denoting part-time learners and light areas representing full-time learners. 
+
+For households with $h<h_M$, $\overline{z}_M(h)$ and $\underline{z}_M(h)$ continue to be the boundaries that separate non-learners, full-time learners and part-time learners, but the four cutoffs are $\overline{z}^L_{non}\frac{1}{1-\lambda}$, $\overline{z}^L_{full}\frac{1}{1-\lambda}$, $\underline{z}^L_{part}\frac{1}{1-\lambda}$, and $\overline{z}^L_{part}\frac{1}{1-\lambda}$.
+
+For households with $h_M\frac{1}{1-\delta} \leq h<h_H\frac{1}{1-\delta}$, the boundaries for state space division change to $\overline{z}_H(h)$ and $\underline{z}_H(h)$:
+\begin{equation}\label{eq:zh}
+    \underline{z}_H(h):=\frac{h_H-(1-\delta)h}{e_H}; \qquad \overline{z}_H(h):=\frac{h_H-(1-\delta)h}{e_L} 
+\end{equation}
+The four cutoffs of $z$ are $\overline{z}^M_{non}$, $\overline{z}^M_{full}$, $\underline{z}^M_{part}$, and $\overline{z}^M_{part}$ defined in Appendix~\ref{app:cutoff_formulae}
+
+
+Households with $h \geq h_H\frac{1}{1-\delta}$ are non-learners, and have their decision exactly the same as in the benchmark model.
+
+
+\begin{figure}
+    \centering
+    
+\input{figure_204040calib/Figure2_yequalz.tex}
+\caption{State Space for Human Capital Investment}
+\begin{flushleft}
+\footnotesize{The darkly-shaded striped areas indicate the state space for human capital investment equal to $e_L$ by the part-time learners. The lightly-shaded striped areas indicate the state space for human capital investment equal to $e_H$ by the full-time learners.} 
+\end{flushleft}
+    
+\label{fig:e-digram_yequalz}
+\end{figure}
+
+\section{Effects of digitalization in the two-period model}\label{appsec:digitalization-effects}
+
+The digitalization shock is defined in \eqref{eq:xDigitalization}. In this section, we examine how this shock directly affects labor supply and saving through its effect on period-2 labor income.
+
+\subsection{Effects on labor supply} 
+
+Digitalization raises period-2 labor income for households who will work in the low or high sector, leading to a positive income effect that reduces their labor supply in period 1. 
+
+
+
+\subsection{Effects on saving when human capital investment is unchanged}\label{appsec:digitalization-effects-saving}
+
+The effect of digitalization on their saving can be analyzed as if we are varying the parameter $t$ in the functions $\Delta(x,a;t)$, defined in \eqref{eq:dadt_integral}, and $\Delta_{H}(x,a;t)$, defined in \eqref{eq:dadt_fulltime}. 
+
+\begin{proposition}\label{prop:Delta}
+    $\Delta_{H}(x,a;t)$ is increasing in $t$. $\Delta(x,a;t)$ is convex in $t$:
+    \begin{itemize}
+        \item If $\Delta(x,a;t>1)>0$, $\Delta(x,a;t') > \Delta(x,a;t)$ for $t'>t>1$. 
+        \item If $\Delta(x,a;t<1)>0$, $\Delta(x,a;t') < \Delta(x,a;t)$ for $1>t'>t$.
+    \end{itemize}
+\end{proposition}
+\begin{proof}
+    See Appendix~\ref{appsec: proofs}.
+\end{proof}
+
+
+\paragraph{Those who stay in the same sector}
+For middle-sector households, digitalization leaves both their incomes and saving unchanged.
+
+Low-sector and high-sector households experience an increase in period-2 labor income, $x'$, as a result of digitalization. If they can remain in the same sector via part-time training or without any additional human capital investment, the effect of digitalization on their saving mirrors that of part-time training, $\Delta(x,a;t)$, since digitalization raises $x'$ (i.e., $t>1$). As established in Proposition \ref{prop:dadt}, $\Delta(x,a;t)$ has opposite signs for low-income and high-income households. Thus, digitalization \textit{crowds out} saving for low-sector households while \textit{crowding in} saving for high-sector households.
+
+For households who must undertake full-time training to remain in the high sector, $\Delta_{H}(x,a;t)$ captures the additional effect of such training on saving. In this case, a higher $x'$—brought about by digitalization—corresponds to an increase in $t$, further boosting $\Delta_{H}(x,a;t)$ (Proposition \ref{prop:Delta}). Consequently, digitalization \textit{crowds in} saving for high-sector households in this scenario as well.
+
+
+\paragraph{Those who upskill} For low-sector households, saving behavior remains unchanged, as digitalization does not affect their future productivity after upskilling.
+
+For the middle-sector households who upskill via part-time training, their saving changes by $\Delta(x,a;t)$ with $t>1$. Digitalization boosts their future productivity gain from $\lambda$ to $(1+\gamma)\lambda$, which corresponds to increasing $t$ to $t'>1$. According to Proposition \ref{prop:Delta}, if the pre-shock effect of part-time training on saving is positive, digitalization will \textit{raise} saving. If this effect is negative, the overall impact of digitalization on saving becomes ambiguous.
+
+For the middle-sector households who upskill via full-time training, there is an \textit{additional positive effect} of digitalization on their saving, because a higher $x'$ increases $\Delta_{H}(x,a;t)$ (Proposition \ref{prop:Delta}).
+
+
+
+\paragraph{Those who downskill} Downskilling is caused by human capital depreciation. For high-sector households who transition downward, digitalization leaves their future productivity -- and thus their saving -- unchanged.
+
+For middle-sector households who downskill to the low sector, their saving changes by $\Delta(x,a;t)$ with $t<1$. Digitalization mitigates their future productivity loss by reducing it from $\lambda$ to $(1-\gamma)\lambda$, effectively increasing $t$ to a new value $t'<1$. According to Proposition \ref{prop:Delta}, if the pre-shock effect $\Delta(x,a;t)$ is positive, digitalization will \textit{reduce} saving. If this effect is negative, however, the overall impact of digitalization on saving is ambiguous.
+
+
+
+
+
+
+\section{Proof of Proposition} \label{appsec: proofs}
+\subsection{Proof of Proposition \ref{prop:dadt}}
+The derivative of saving with respect to $t$ is
+\begin{equation}
+\frac{\partial a'^\star}{\partial t}(x,a;t)
+=
+-\frac{x\mu}{1+\beta}
++
+\frac{x^2 \Sigma}{\beta}\,
+\frac{t\,[2(x+a) + t x \mu]}{\big[(x+a) + t x \mu\big]^2}.
+\label{eq:dadlambda_partial}
+\end{equation}
+
+The total effect of part-time training on saving is
+\begin{equation}
+    \Delta(x,a;t) = a'^\star(x,a;t) - a'^\star(x,a;1) = \int_1^t \frac{\partial a'^\star}{\partial u}(x,a;u) du. \label{eq:dadt_total}
+\end{equation}
+
+Define
+\[
+F(x,a;u)\equiv x\,\frac{u[2(x+a)+u x \mu]}{[(x+a)+u x \mu]^2}, \quad \overline{F}(x,a;t)\equiv \frac{1}{t-1}\int_1^t F(x,a;u) du.
+\]
+Then equation \eqref{eq:dadt_total} can be written as
+\[
+    \Delta(x,a;t)
+= x(t-1)\Big[\frac{\Sigma}{\beta}\overline{F}(x,a;t)-\frac{\mu}{1+\beta}\Big].
+\]
+
+Differentiating $F(x,a;u)$ with respect to $x$ gives
+\[
+\frac{\partial F(x,a;u)}{\partial x}
+=
+\frac{2u\,a\,(a+x)}{(a+ (1+u\mu) x)^3}
+>0,
+\]
+so $\overline{F}(x,a;t)$ is strictly increasing in $x$.
+
+The sign of $\Delta(x,a;t)$ is governed by
+\[
+S(x,a;t)\equiv \frac{\Sigma}{\beta}\overline{F}(x,a;t)-\frac{\mu}{1+\beta}.
+\]
+Because $\overline{F}(x,a;t)$ is strictly increasing, $S(x,a;t)$ increases monotonically with $x$. 
+
+For $x\to 0$, $F(x,a;u)\to 0$ and $\overline{F}(x,a;t) \to 0$ so that $S(x,a;t)\to - \frac{\mu}{1+\beta}<0$, implying $\Delta(x,a;t)<0$ for small $x$.
+
+For $x\to \infty$, $F(x,a;u)\to \frac{u(2+u\mu)}{(1+u\mu)^2}$ and $\overline{F}(x,a;t) \to \overline{F}_\infty(t)\equiv \frac{1}{t-1}\int_1^t \frac{u(2+u\mu)}{(1+u\mu)^2} du$. If 
+\begin{equation}
+\frac{\Sigma}{\mu} > \sigma^*(t) \equiv \frac{\beta}{1+\beta}\frac{1}{\overline{F}_\infty(t)}
+\label{app:Klowerbound}
+\end{equation}
+then $S(x,a;t)>0$ for sufficiently large $x$, and hence $\Delta(x,a;t)>0$.
+
+If idiosyncratic risk is large enough, i.e., condition (\ref{app:Klowerbound}) is satisfied, there exists a unique threshold $x^\ast(t)$ at which the sign flips:
+\[
+    \Delta(x,a;t)<0\ \text{for }x<x^\ast(a,t),
+\qquad
+\Delta(x,a;t)>0\ \text{for }x>x^\ast(a,t).
+\]
+
+
+
+\subsection{Proof of Lemma \ref{lem:fulltime}}
+
+Denote 
+\[
+G(x,a;t)\equiv \frac{t^2x^2}{(a+x+tx\mu)(a+tx\mu)}
+\]
+the net additional effect of full-time training on saving can be rewritten as 
+\[
+\Delta_H(x,a;t) \equiv  x\big[-\frac{\beta}{1+\beta} + \frac{\Sigma}{\beta}G(x,a;t)\big]
+\]
+
+Differentiating $G(x,a;t)$ with respect to $x$ gives
+\[
+\frac{\partial G(x,a;t)}{\partial x}
+=
+\frac{t^2xa(2tx\mu+2a+x)}{(a+ tx\mu)^2(a+x+tx\mu)^2}
+>0,
+\]
+so $G(x,a;t)$ is strictly increasing in $x$.
+
+The limits of $G(x,a;t)$ are:
+\[
+G(x,a;t) \to 0 \quad (x\to 0),
+\]
+\[
+G(x,a;t) \to G_\infty(t)\equiv \frac{t}{\mu(1+t\mu)} \quad (x\to \infty),
+\]
+Therefore, $G(x,a;t)<G_\infty(t)$ for any $x$.
+
+If 
+\begin{equation} \label{app:Ginfty}
+    \frac{\Sigma}{\beta}G_\infty(t)<\frac{\beta}{1+\beta}, \text{ i.e. } \frac{\Sigma}{\mu} < \hat{\sigma}(t) \equiv \frac{\beta^2}{1+\beta}(\frac{1}{t}+\mu).
+\end{equation}
+Then $\Delta_H(x,a;t)<x[-\frac{\beta}{1+\beta}+\frac{\Sigma}{\beta}G_\infty(t)]<0$ for any $x$. 
+Furthermore, with some tedious algebra, we can show that for any $x$
+\[
+G(x,a;t)+x\frac{\partial G(x,a;t)}{\partial x}<G_\infty(t)
+\]
+Hence, the inequality (\ref{app:Ginfty}) also implies that
+\begin{equation} 
+    \frac{\partial \Delta_H(x,a;t)}{\partial x} = \frac{\Sigma}{\beta}[G(x,a;t)+x\frac{\partial G(x,a;t)}{\partial x}] - \frac{\beta}{1+\beta} < \frac{\Sigma}{\beta} G_\infty(t) - \frac{\beta}{1+\beta} < 0.
+\end{equation}
+
+If 
+\begin{equation} \label{app:Ginfty2}
+    \frac{\Sigma}{\beta}G_\infty(t)>\frac{\beta}{1+\beta}, \text{ i.e. } \frac{\Sigma}{\mu} > \hat{\sigma}(t) \equiv \frac{\beta^2}{1+\beta}(\frac{1}{t}+\mu),
+\end{equation}
+since $G(x,a;t)$ is strictly increasing in $x$, there exists a unique $\hat{x}(a,t)$ such that  
+\[
+\Delta_H(x,a;t) = x\big[-\frac{\beta}{1+\beta} + \frac{\Sigma}{\beta}G(x,a;t)\big]>0 \Leftrightarrow x>\hat{x}(a,t)
+\]
+Moreover, $\Delta_H(x,a;t)>0$ implies that
+\[
+\frac{\partial \Delta_H(x,a;t)}{\partial x} >0.
+\]
+
+\subsection{Proof of Proposition \ref{prop:digitalization_human_capital}}
+The relevant upper bounds of $z$ for positive human capital investment are functions of $\gamma$ (to the first order approximation):
+\begin{align*}
+    \overline{z}^L_{full}(a;\gamma)&= \overline{z}^L_{full}(a;\gamma=0) - \gamma \lambda  \frac{w'z'}{w\left(1-\mathbbm{1}_{h < h_M}\lambda\right)(1+r')}\\
+    \overline{z}^L_{part}(a;\gamma)&= \overline{z}^L_{part}(a;\gamma=0) - \gamma \lambda \frac{w'z'}{w\left(1-\mathbbm{1}_{h < h_M}\lambda\right)(1+r')}\frac{\exp(\frac{\chi_e e_L}{1+\beta})}{\exp(\frac{\chi_e e_L}{1+\beta})-1} \\
+    \overline{z}^M_{full}(a;\gamma)&=\overline{z}^M_{full}(a;\gamma=0) + \gamma \lambda \frac{w'z'}{w\left(1+\mathbbm{1}_{h > h_H}\lambda\right)(1+r')}\exp(\frac{\chi_n-\chi_e e_H}{1+\beta})\\
+    \overline{z}^M_{part}(a;\gamma)&= \overline{z}^M_{part}(a;\gamma=0) + \gamma \lambda \frac{w'z'}{w\left(1+\mathbbm{1}_{h > h_H}\lambda\right)(1+r')}\frac{1}{\exp(\frac{\chi_e e_L}{1+\beta})-1}
+\end{align*}
+Therefore, an anticipated digitalization shock, $\gamma>0$ makes those with $h<h_M\frac{1}{1-\delta}$ invest less human capital and those with $h>h_M\frac{1}{1-\delta}$ invest more human capital.
+
+
+\subsection{Proof of Proposition \ref{prop:Delta}}
+
+\[
+    \Delta(x,a;t) = a'^\star(x,a;t) - a'^\star(x,a;1) = \int_1^t \frac{\partial a'^\star}{\partial u}(x,a;u) du.
+\]
+differentiating with respect to $t$ gives
+\[\frac{d \Delta(x,a;t)}{d t} = \frac{\partial a'^\star}{\partial t}(x,a;t) 
+\]
+Since
+\begin{equation}
+    \frac{\partial^2 a'^*(x,a;t)}{\partial t^2}  = \frac{\partial}{\partial t} \left( -\frac{x\mu}{1+\beta}
+    +
+    \frac{x^2 \Sigma}{\beta}\,
+    \frac{t\,[2(x+a) + t x \mu]}{\big[(x+a) + t x \mu\big]^2} \right) = \frac{2x^2\Sigma(a+x)^2}{\beta(a +x + tx\mu)^3} > 0.
+\end{equation}
+The slope $\frac{\partial a'^\star}{\partial t}(x,a;t)$ is strictly increasing in $t$. Hence $\Delta(x,a;t)$ is convex in $t$.
+
+\[\Delta_{H}(x,a;t) = x\big[-\frac{\beta}{1+\beta} + \frac{\Sigma}{\beta}G(x,a;t)\big] \text{ with } G(x,a;t) = \frac{t^2x^2}{(a+x+tx\mu)(a+tx\mu)}
+\]
+Differentiating $G(x,a;t)$ with respect to $t$ gives
+\[
+\frac{\partial G(x,a;t)}{\partial t}
+=\frac{tx^2(2a^2+2atx\mu+2ax+\mu t x^2)}{(a+ tx\mu)^2(a+x+tx\mu)^2}
+>0,
+\]
+so $G(x,a;t)$ is strictly increasing in $t$, and so is $\Delta_{H}(x,a;t)$.
+
+\bigskip\noindent
+We now consider the comparison between $\Delta(x,a;t)$ and $\Delta(x,a;t')$ for $t'>t$.
+Given $x$ and $a$, define
+\[
+f(t)\equiv \frac{\partial a'^*}{\partial t}(x,a;t).
+\]
+so $f'(t)>0$, i.e. $f(t)$ is strictly increasing in $t$.
+
+\subsubsection*{Case 1: $1<t<t'$}
+
+Suppose $\Delta(x,a;t)>0$. Then
+\[
+\Delta(x,a;t)
+=\int_{1}^{t} f(u)\,du>0.
+\]
+Since $f$ is increasing,
+\[
+f(u)\le f(t)\quad\text{for all } u\in[1,t],
+\]
+which implies
+\[
+\Delta(x,a;t)
+=\int_{1}^{t} f(u)\,du
+\le (t-1)\,f(t).
+\]
+Because $t>1$, the inequality $\Delta(x,a;t)>0$ forces $f(t)>0$.
+
+Now for any $t'>t$,
+\[
+f(u)\ge f(t)>0
+\quad\text{for all }u\in[t,t'],
+\]
+and therefore
+\[
+\Delta(x,a;t')-\Delta(x,a;t)
+=
+\int_{t}^{t'} f(u)\,du
+>0.
+\]
+
+We then have that:
+\begin{equation}
+1<t<t', \Delta(x,a;t)>0
+\quad\Longrightarrow\quad
+\Delta(x,a;t')>\Delta(x,a;t)
+\end{equation}
+That is, once $\Delta(x,a;t)$ becomes positive for $t>1$, it is strictly increasing in $t$ thereafter.
+
+\subsubsection*{Case 2: $t<t'<1$}
+
+For $t<1$,
+\[
+\Delta(x,a;t)
+=\int_{1}^{t} f(u)\,du
+= -\int_{t}^{1} f(u)\,du.
+\]
+
+Suppose $\Delta(x,a;t)>0$. Then
+\[
+-\int_{t}^{1} f(u)\,du>0
+\quad\Longrightarrow\quad
+\int_{t}^{1} f(u)\,du<0.
+\]
+Since $f$ is increasing 
+\[
+f(u)\ge f(t)\quad\text{for all } u\in[t,1],
+\]
+which implies
+\[
+\int_{t}^{1} f(u)\,du
+\ge (1-t)\,f(t).
+\]
+Because $t<1$, the inequality $\Delta(x,a;t)>0$ forces $f(t)<0$.
+
+Consider 
+\[
+\Delta(x,a;t')-\Delta(x,a;t)
+=\int_{t}^{t'} f(u)\,du
+\]
+
+If $f(u)<0$ for all $u\in[t,t']$, then $\int_{t}^{t'} f(u)\,du<0$.
+
+If there exists some $t_s\in[t,t']$ such that $f(t_s)=0$, so $f(u)<0$ for $u<t_s$ and $f(u)>0$ for $u>t_s$. Then $f(u)>0$ for $u\in[t',1]$. Hence, 
+\[
+\int_{t'}^{1} f(u)\,du>0
+\]
+This implies that
+\[\Delta(x,a;t')=-\int_{t'}^{1} f(u)\,du<0\]
+Together with the inequality $\Delta(x,a;t)>0$, we have that
+\[\Delta(x,a;t')<\Delta(x,a;t)\]
+
+We then have that 
+\begin{equation}
+t<t'<1,\ \Delta(x,a;t)>0
+\quad\Longrightarrow\quad
+\Delta(x,a;t')<\Delta(x,a;t).
+\end{equation}
+Thus, for $t<1$, whenever $\Delta(x,a;t)>0$, increasing $t$ toward $0$ makes $\Delta$ strictly decrease.
+
+
+
+\section{Computational Procedure for the Quantitative Model}
+
+\subsection{Steady-state Equilibrium}
+
+In the steady-state, the measure of households, $\mu(a,h,z)$, and
+the factor prices are time-invariant. We find a time-invariant distribution
+$\mu$. We compute the households' value functions and the decisions
+rules, and the time-invariant measure of the households. We take the
+following steps:
+\begin{enumerate}
+\item We choose the number of grid for the risk-free asset, $a,$ human
+capital, $h$, and the idiosyncratic labor productivity, $z$. We
+set $N_{a}=151$, $N_{h}=151$, and $N_{z}=11$ where $N$ denotes
+the number of grid for each variable. To better incorporate the saving
+decisions of households near the borrowing constraint, we assign more
+points to the lower range of the asset and human capital. 
+\item Productivity $z$ is equally distributed on the range $[-3\sigma_{z}/\sqrt{1-\rho_{z}^{2}}]$.
+As shown in the paper, we construct the transition probability matrix
+$\pi(z'|z)$ of the idiosyncratic labor productivity.
+\item Given the values of parameters, we find the value functions for each
+state $(a,h,z).$ We also obtain the decision rules: savings $a'(a,h,z)$,
+and $h'(a,h,z)$. The computation steps are as follow:
+\item After obtaining the value functions and the decision rules, we compute
+the time-invariant distribution $\mu(a_{},h,z)$ .
+\item If the variables of interest are close to the targeted values, we
+have found the steady-state. If not, we choose the new parameters
+and redo the above steps.
+\end{enumerate}
+
+\subsection{Transition Dynamics}
+
+We incorporate the transition path from the status quo to the new
+steady state. We describe the steps below.
+\begin{enumerate}
+\item We obtain the initial steady state and the new steady state.
+\item We assume that the economy arrives at the new steady state at time
+$T$. We set the $T$ to 100. The unit of time is a year.
+\item We initialize the capital-labor ratio $\{K_{t}/L_{t}\}_{t=2}^{T-1}$
+and obtain the associated factor prices $\{r_{t},w_{t}\}_{t=2}^{T-1}$. 
+\item As we know the value functions at time $T$, we can obtain the value
+functions and the decision rules in the transition path from $t=T-1$
+to $1$. 
+\item We compute the measures $\{\mu_{t}\}_{t=2}^{T}$ with the measures
+at the initial steady state and the decision rules in the transition
+path. 
+\item We obtain the aggregate variables in the transition path with the
+decision rules and the distribution measures. 
+\item We compare the assumed paths of capital and the effective labor with
+the updated ones. If the absolute difference between them in each
+period is close enough, we obtain the converged transition path. Otherwise,
+we assume new capital-labor ratio and go back to 3.
+\end{enumerate}
+
+\section{Investigating the GE channel of digitalization's impact}\label{sec:GE_channel}
+
+  \begin{figure}[!t]
+    \centering
+    \caption{Transition Path of Aggregate Variables and Inequality Measures: Benchmark vs. PE Models}
+    
+    \begin{subfigure}[t]{0.49\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figure_204040calib/pe_agg.pdf}
+        \caption{Aggregate Variables}
+        \label{fig:pe_1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.49\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figure_204040calib/pe_gini.pdf}
+        \caption{Inequality Measures}
+        \label{fig:pe_2}
+    \end{subfigure}
+
+    \begin{flushleft}
+    \scriptsize
+    Note: The left panel shows the transition paths of aggregate variables, and the right panel shows the transition paths of inequality measures, comparing the benchmark and PE models. The x-axis represents years. Employment is shown as a percentage-point change from the initial steady state; all other variables are shown as percentage deviations. Digitalization is assumed to occur in period 10. The PE model is an economy in which factor prices are held fixed at their initial steady-state values until the new steady state is reached.
+    \end{flushleft}
+\end{figure}
+
+Figures  \ref{fig:pe_1} and   \ref{fig:pe_2} compare the transition dynamics in the benchmark general-equilibrium model with those in a partial-equilibrium (PE) version of the model, where individual behavior responds to digitalization adoption but factor prices are held fixed at their initial steady-state values. The green vertical line marks the date of digitalization adoption.
+
+On the aggregate side (Figure \ref{fig:pe_1}), both models deliver a long-run expansion in output, consumption, and investment after digitalization adoption.  In the PE model, GDP responses are quite similar across the two models, but the composition of that response differs.  In the PE model, consumption rises by less, while investment rises by more in the long run. The reason is that, in the benchmark, the long-run return on capital falls below its initial steady-state level (as shown in Figure \ref{fig:no_hc_1}), whereas in the PE model it remains fixed at that level. As a result, households in the PE environment have stronger incentives to save and invest, tilting the response toward investment rather than consumption. Even though aggregate human-capital dynamics do not differ much across the two environments, employment behaves very differently around the adoption date. In the PE model, employment rises sharply when digitalization is introduced because wages do not fall as employment increases.
+
+ 
+
+Turning to inequality dynamics (Figure \ref{fig:pe_2}), the long-run behavior is similar across the two environments, but the impact responses differ markedly. As noted above, employment rises more on impact in the PE model even though output responses are similar. This implies that the additional employment mainly comes from low-productivity households. Consequently, the Gini coefficients for income, earnings, and consumption fall more on impact in the PE model but then move toward levels similar to those in the benchmark once job polarization and skill reallocation take hold. The human-capital Gini shows virtually no difference between the two models.  By contrast, the wealth Gini exhibits very different transition dynamics.  In the PE model, it displays a pronounced but short-lived spike early in the transition because poor households save less, as wages do not fall there in response to digitalization adoption, unlike in the benchmark economy.  In the long run, however, the wealth Gini converges to a level similar to the benchmark, mainly because middle-sector households gradually increase their savings, as discussed in the main text.
+
+ \section{Additional Figures and Tables}
+\begin{figure}[!t]
+    \centering
+    \caption{Transition Path with $\gamma=0.2$: Benchmark vs. No HC Models}
+    \label{fig:gamma02_nohc_agg}
+    \begin{subfigure}[t]{0.49\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figure_204040calib/gamma02_nohc_agg.pdf}
+        \caption{Aggregate Variables}
+        
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.49\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figure_204040calib/gamma02_nohc_gini.pdf}
+        \caption{Inequality Measures}
+        
+    \end{subfigure}
+
+    \begin{flushleft}
+    \scriptsize
+    Note: The left panel shows the transition paths of aggregate variables, and the right panel shows the transition paths of inequality measures, both for the benchmark and No HC models with $\gamma=0.2$. The x-axis represents years. Employment and the return on capital are shown as percentage-point changes from the initial steady state; all other variables are shown as percentage deviations. Digitalization is assumed to occur in period 10. The No HC model is an economy in which workers maintain their initial steady-state level of human capital throughout the digitalization transition until the new steady state is reached.
+    \end{flushleft}
+\end{figure}
+
+\begin{figure}[!t]
+    \centering
+    \caption{Transition Path with $\gamma=0.4$: Benchmark vs. No HC Models}
+    \label{fig:gamma04_nohc_agg}
+    \begin{subfigure}[t]{0.49\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figure_204040calib/gamma04_nohc_agg.pdf}
+        \caption{Aggregate Variables}
+        
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.49\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figure_204040calib/gamma04_nohc_gini.pdf}
+        \caption{Inequality Measures}
+        
+    \end{subfigure}
+
+    \begin{flushleft}
+    \scriptsize
+    Note: The left panel shows the transition paths of aggregate variables, and the right panel shows the transition paths of inequality measures, both for the benchmark and No HC models with $\gamma=0.4$. The x-axis represents years. Employment and the return on capital are shown as percentage-point changes from the initial steady state; all other variables are shown as percentage deviations. Digitalization is assumed to occur in period 10. The No HC model is an economy in which workers maintain their initial steady-state level of human capital throughout the digitalization transition until the new steady state is reached.
+    \end{flushleft}
+\end{figure}
+
+\begin{figure}[!t]
+    \centering
+    \caption{Transition Path under Gradual Digitalization Adoption: Benchmark vs. No HC Models}
+
+    \label{fig:smooth_nohc_agg}
+    \begin{subfigure}[t]{0.49\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figure_204040calib/smooth_nohc_agg.pdf}
+        \caption{Aggregate Variables}
+
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.49\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figure_204040calib/smooth_nohc_gini.pdf}
+        \caption{Inequality Measures}        
+    \end{subfigure}
+
+    \begin{flushleft}
+    \scriptsize
+    Note: The left panel shows the transition paths of aggregate variables, and the right panel shows the transition paths of inequality measures, both for the benchmark and No HC models under gradual digitalization adoption. The x-axis represents years. Employment and the return on capital are shown as percentage-point changes from the initial steady state; all other variables are shown as percentage deviations. In this exercise, digitalization is introduced gradually from period 0 and fully implemented by period 10. The No HC model is an economy in which workers maintain their initial steady-state level of human capital throughout the digitalization transition until the new steady state is reached.
+    \end{flushleft}
+\end{figure}
+
+}
+\end{document}
